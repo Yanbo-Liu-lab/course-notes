@@ -1,0 +1,11 @@
+# 渲染中间产物
+**/.work/
+方法与工具/ref_zh.docx
+
+# LaTeX / pandoc 临时文件
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
