@@ -70,6 +70,7 @@ pandoc "$WORK/merged_pdf.md" -o "$OUT/${OUTNAME}.pdf" \
   --include-in-header="$ROOT/latex/header_zh.tex" \
   --toc --toc-depth=2 -V toc-title="目　录" \
   -V documentclass=article -V fontsize=11pt -V linestretch=1.3 -V indent=true \
+  -V papersize=a4 \
   -V CJKmainfont="Noto Serif CJK SC" -V mainfont="TeX Gyre Termes" \
   -V geometry:"top=2.54cm,bottom=2.54cm,left=3cm,right=3cm"
 echo "OK $OUT/${OUTNAME}.pdf"

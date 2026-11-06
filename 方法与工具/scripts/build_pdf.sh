@@ -15,6 +15,7 @@ pandoc "$NORM" -o "$OUT" \
   --pdf-engine=xelatex \
   --include-in-header="$ROOT/latex/header_zh.tex" \
   -V documentclass=article -V fontsize=11pt -V linestretch=1.3 -V indent=true \
+  -V papersize=a4 \
   -V CJKmainfont="Noto Serif CJK SC" -V mainfont="TeX Gyre Termes" \
   -V geometry:"top=2.54cm,bottom=2.54cm,left=3cm,right=3cm"
 
