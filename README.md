@@ -37,8 +37,9 @@ course-notes/
 ├── site.sh                   预览 / 构建站点
 ├── overrides/home.html       首页模板（Hero 与公式版式）
 ├── docs/                     站点内容，同时也是笔记源文件
-│   ├── index.md              首页（课程介绍、章节目录、下载）
+│   ├── index.md              首页（站点介绍 + 课程目录）
 │   ├── 弹性力学/
+│   │   ├── index.md          科目页（章节目录 + 下载）
 │   │   ├── ch1.md … ch7.md   各章正文
 │   │   └── pdf/              构建时复制的 PDF/Word（不进 git）
 │   ├── assets/favicon.svg    站点图标

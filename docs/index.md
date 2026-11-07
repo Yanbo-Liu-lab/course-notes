@@ -1,5 +1,4 @@
 ---
-title: 弹性力学
 template: home.html
 hide:
   - navigation
@@ -8,77 +7,30 @@ hide:
 
 <div class="home-body" markdown>
 
-## 章节目录
+## 课程
 
-<div class="chapter-list">
-  <a class="chapter-item" href="弹性力学/ch1/">
-    <span class="chapter-item__num">01</span>
-    <span class="chapter-item__body">
-      <span class="chapter-item__title">绪论</span>
-      <span class="chapter-item__desc">学科边界、六条基本假设、问题提法与解法路线</span>
+<div class="course-list">
+  <a class="course-card" href="弹性力学/">
+    <span class="course-card__inner">
+      <span class="course-card__num">01</span>
+      <span class="course-card__body">
+        <span class="course-card__title">弹性力学</span>
+        <span class="course-card__meta">吴家龙《弹性力学》第 3 版 · 第 1–7 章 · A4 85 页</span>
+        <span class="course-card__desc">按问题链重排的前七章笔记：概念从哪里来，方程在什么前提下成立，经典解答怎么用。</span>
+        <span class="course-card__cta">进入课程<span class="course-card__arrow" aria-hidden="true">→</span></span>
+      </span>
+      <span class="course-card__plate">
+        <span class="arithmatex">\[
+        \sigma_{ij}=
+        \begin{pmatrix}
+        \sigma_{x} & \tau_{xy} & \tau_{xz}\\[4pt]
+        \tau_{yx} & \sigma_{y} & \tau_{yz}\\[4pt]
+        \tau_{zx} & \tau_{zy} & \sigma_{z}
+        \end{pmatrix}
+        \]</span>
+        <span class="course-card__caption">应力张量 · 第二章</span>
+      </span>
     </span>
-    <span class="chapter-item__arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="chapter-item" href="弹性力学/ch2/">
-    <span class="chapter-item__num">02</span>
-    <span class="chapter-item__body">
-      <span class="chapter-item__title">应力状态理论</span>
-      <span class="chapter-item__desc">应力矢量、应力张量、主应力与平衡微分方程</span>
-    </span>
-    <span class="chapter-item__arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="chapter-item" href="弹性力学/ch3/">
-    <span class="chapter-item__num">03</span>
-    <span class="chapter-item__body">
-      <span class="chapter-item__title">应变状态理论</span>
-      <span class="chapter-item__desc">位移与变形、几何方程、圣维南协调方程</span>
-    </span>
-    <span class="chapter-item__arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="chapter-item" href="弹性力学/ch4/">
-    <span class="chapter-item__num">04</span>
-    <span class="chapter-item__body">
-      <span class="chapter-item__title">应力和应变的关系</span>
-      <span class="chapter-item__desc">广义胡克定律、弹性常数、各向异性简化链、应变能</span>
-    </span>
-    <span class="chapter-item__arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="chapter-item" href="弹性力学/ch5/">
-    <span class="chapter-item__num">05</span>
-    <span class="chapter-item__body">
-      <span class="chapter-item__title">弹性力学问题的建立和一般原理</span>
-      <span class="chapter-item__desc">十五个未知量、边界条件、唯一性定理、圣维南原理</span>
-    </span>
-    <span class="chapter-item__arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="chapter-item" href="弹性力学/ch6/">
-    <span class="chapter-item__num">06</span>
-    <span class="chapter-item__body">
-      <span class="chapter-item__title">平面问题的直角坐标解答</span>
-      <span class="chapter-item__desc">平面应力与平面应变、应力函数、逆解法与半逆解法</span>
-    </span>
-    <span class="chapter-item__arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="chapter-item" href="弹性力学/ch7/">
-    <span class="chapter-item__num">07</span>
-    <span class="chapter-item__body">
-      <span class="chapter-item__title">平面问题的极坐标解答</span>
-      <span class="chapter-item__desc">极坐标方程、厚壁圆筒、孔边应力集中、弗拉芒解</span>
-    </span>
-    <span class="chapter-item__arrow" aria-hidden="true">→</span>
-  </a>
-</div>
-
-## 下载
-
-<div class="download-grid">
-  <a class="download-item" href="弹性力学/pdf/弹性力学_前七章_知识点总结_自适应版.pdf">
-    <span class="download-item__label">整本 PDF</span>
-    <span class="download-item__meta">A4 · 85 页</span>
-  </a>
-  <a class="download-item" href="弹性力学/pdf/弹性力学_前七章_知识点总结_自适应版.docx">
-    <span class="download-item__label">Word 版</span>
-    <span class="download-item__meta">公式可编辑</span>
   </a>
 </div>
 
