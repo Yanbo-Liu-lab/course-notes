@@ -45,6 +45,9 @@ plugins:
   - search:
       lang: zh
 
+hooks:
+  - 方法与工具/hooks/clean_search.py
+
 markdown_extensions:
   - admonition
   - attr_list

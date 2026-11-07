@@ -10,6 +10,8 @@
 │   └── 大纲怎么写.md      每章大纲的写法与示例
 ├── configs/
 │   └── elasticity.json   弹性力学的配置（章节行号 + 各章大纲 + 模型命令）
+├── hooks/
+│   └── clean_search.py   构建后清理搜索索引里的 LaTeX 源码
 ├── scripts/
 │   ├── summarize.py      按配置逐章生成 Markdown
 │   ├── make_ref.py       生成中文 Word 参考模板 ref_zh.docx
