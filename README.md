@@ -23,11 +23,38 @@ bash site.sh build    # 只生成静态站点到 site/
 
 部署成公开站点有三种方式，按省事程度排列：
 
-1. **GitHub Pages**（和参考站一样的路子）：把仓库推到 GitHub，在仓库 Settings → Pages 里选 GitHub Actions，`.github/workflows/pages.yml` 会自动构建。校内访问不稳定时，用浙大 WebVPN 打开（参考站就是这么做的）。
+1. **GitHub Pages**（和参考站一样的路子）：见下方「部署到 GitHub Pages」。
 2. **自己的服务器**：`bash site.sh build` 后把 `site/` 丢给 nginx，配好域名和 HTTPS 即可。大陆服务器绑定域名需要备案。
 3. **只自己看**：本地 `bash site.sh serve`，不需要任何托管。
 
 > Gitee 适合放源码和 PDF，但不适合直接托管静态站（Pages 政策不稳定），所以站点部署走 GitHub Pages 或自有服务器。
+
+### 部署到 GitHub Pages
+
+前提：有 GitHub 账号，仓库设为公开（免费 Pages 只支持公开仓库）。
+
+```bash
+# 1. 登录 GitHub（按提示在浏览器里授权；国内网络可能需要代理）
+gh auth login
+
+# 2. 创建仓库并推送；把 <用户名> 换成你的 GitHub 用户名
+gh repo create course-notes --public --source=. --remote=github --push
+
+# 如果仓库已经在网页上建好了，则用：
+# git remote add github https://github.com/<用户名>/course-notes.git
+# git push -u github master
+```
+
+推送后：
+
+1. 打开仓库 **Settings → Pages**；
+2. 把 **Build and deployment → Source** 设为 **GitHub Actions**；
+3. 到 **Actions** 页面等 `构建并部署站点` 跑完；
+4. 访问 `https://<用户名>.github.io/course-notes/`。
+
+`configure-pages` 会尝试自动启用 Pages；如果 Settings 里还是 disabled，手动切到 GitHub Actions 即可。之后每次 `git push` 到 `master` 或 `main` 都会自动重新部署。
+
+国内访问 GitHub Pages 不稳定时，可以像参考站一样用浙大 WebVPN 打开。
 
 ## 目录结构
 

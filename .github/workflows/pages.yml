@@ -26,8 +26,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 启用 / 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - name: 安装 MkDocs Material
-        run: pip install mkdocs-material
+        run: pip install mkdocs-material==9.7.6
 
       - name: 准备 PDF / Word 并构建
         run: |

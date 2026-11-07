@@ -209,8 +209,8 @@ body {
 
 .md-typeset {
   font-family: var(--serif);
-  font-size: 0.84rem;
-  line-height: 1.95;
+  font-size: 0.8rem;
+  line-height: 1.9;
   color: var(--ink);
 }
 
@@ -308,7 +308,7 @@ body {
 
 .md-typeset table:not([class]) {
   border: none;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   line-height: 1.7;
 }
 
@@ -1017,7 +1017,7 @@ html.motion-ready .reveal.is-visible {
   }
 
   .md-typeset {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 
   .md-typeset p {
