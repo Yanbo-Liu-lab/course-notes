@@ -1,5 +1,5 @@
-site_name: 大三专业课知识点
-site_description: 弹性力学前七章知识点总结，按知识逻辑组织的复习笔记
+site_name: 知枢
+site_description: 知枢，大三专业课笔记。目前收录弹性力学前七章，按知识逻辑组织的复习笔记
 site_author: 刘研博
 copyright: 个人复习笔记，依据教材整理
 
@@ -11,6 +11,7 @@ theme:
   custom_dir: overrides
   language: zh
   favicon: assets/favicon.svg
+  logo: assets/logo.svg
   font: false
   features:
     - navigation.indexes
@@ -68,6 +69,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/motion.js
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
