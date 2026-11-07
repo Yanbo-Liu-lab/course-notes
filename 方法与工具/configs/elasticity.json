@@ -3,7 +3,7 @@
   "book": "弹性力学",
   "edition": "第3版，吴家龙",
   "source_txt": "../../../elasticity_txt/elasticity_part1.txt",
-  "output_dir": "../../../elasticity_summaries_v2",
+  "output_dir": "../../docs/弹性力学",
   "template": "../prompts/总结提示词模板.md",
   "subject_rules": [
     "力学概念严格：注明小变形、线弹性、各向同性、平面应力/平面应变、单连通等前提，不得把特定条件下的结论当作普适结论。",

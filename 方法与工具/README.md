@@ -27,3 +27,5 @@
 ```
 
 先读 [制作流程.md](制作流程.md)。新科目从复制 [`configs/elasticity.json`](configs/elasticity.json) 开始改。
+
+阅读站点不在这里：配置在仓库根目录的 `mkdocs.yml`，内容在 `docs/`，根目录 `site.sh` 负责预览和构建。

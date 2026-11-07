@@ -2,6 +2,11 @@
 **/.work/
 方法与工具/ref_zh.docx
 
+# 站点
+.venv/
+site/
+docs/*/pdf/
+
 # LaTeX / pandoc 临时文件
 *.aux
 *.log
