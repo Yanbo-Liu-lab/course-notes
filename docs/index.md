@@ -1,29 +1,85 @@
-# 大三专业课知识点
+---
+title: 弹性力学
+template: home.html
+hide:
+  - navigation
+  - toc
+---
 
-把专业课的复习资料整理成可检索、可离线阅读的笔记。每门课一个板块，按「课程 → 章」组织。
+<div class="home-body" markdown>
 
-<div class="grid cards" markdown>
+## 章节目录
 
--   __弹性力学__
-
-    ---
-
-    吴家龙《弹性力学》（第 3 版）第 1–7 章。
-    每章按知识自身的逻辑展开，公式与结论注明适用前提。A4，85 页。
-
-    [开始阅读](弹性力学/index.md){ .md-button .md-button--primary }
-
+<div class="chapter-list">
+  <a class="chapter-item" href="弹性力学/ch1/">
+    <span class="chapter-item__num">01</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">绪论</span>
+      <span class="chapter-item__desc">学科边界、六条基本假设、问题提法与解法路线</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="chapter-item" href="弹性力学/ch2/">
+    <span class="chapter-item__num">02</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">应力状态理论</span>
+      <span class="chapter-item__desc">应力矢量、应力张量、主应力与平衡微分方程</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="chapter-item" href="弹性力学/ch3/">
+    <span class="chapter-item__num">03</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">应变状态理论</span>
+      <span class="chapter-item__desc">位移与变形、几何方程、圣维南协调方程</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="chapter-item" href="弹性力学/ch4/">
+    <span class="chapter-item__num">04</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">应力和应变的关系</span>
+      <span class="chapter-item__desc">广义胡克定律、弹性常数、各向异性简化链、应变能</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="chapter-item" href="弹性力学/ch5/">
+    <span class="chapter-item__num">05</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">弹性力学问题的建立和一般原理</span>
+      <span class="chapter-item__desc">十五个未知量、边界条件、唯一性定理、圣维南原理</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="chapter-item" href="弹性力学/ch6/">
+    <span class="chapter-item__num">06</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">平面问题的直角坐标解答</span>
+      <span class="chapter-item__desc">平面应力与平面应变、应力函数、逆解法与半逆解法</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="chapter-item" href="弹性力学/ch7/">
+    <span class="chapter-item__num">07</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">平面问题的极坐标解答</span>
+      <span class="chapter-item__desc">极坐标方程、厚壁圆筒、孔边应力集中、弗拉芒解</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
 </div>
 
-## 怎么用
+## 下载
 
-- 左侧（手机上是菜单）按章浏览，右侧是本章目录；
-- 顶部搜索框可以全站检索，支持公式页面里的中文关键词；
-- 科目页底部有整本 PDF 与 Word 下载，也可以按章下载单个 PDF；
-- 深色模式跟随系统，也可以手动切换。
+<div class="download-grid">
+  <a class="download-item" href="弹性力学/pdf/弹性力学_前七章_知识点总结_自适应版.pdf">
+    <span class="download-item__label">整本 PDF</span>
+    <span class="download-item__meta">A4 · 85 页</span>
+  </a>
+  <a class="download-item" href="弹性力学/pdf/弹性力学_前七章_知识点总结_自适应版.docx">
+    <span class="download-item__label">Word 版</span>
+    <span class="download-item__meta">公式可编辑</span>
+  </a>
+</div>
 
-## 关于这份笔记
-
-笔记依据教材整理，不是教材替代品；公式、符号与结论以教材为准。教材原文（OCR 文本、扫描件）不公开，仓库里只有整理后的内容和生成方法。
-
-生成方法、提示词和排版脚本见 [关于](about.md) 页里的仓库链接。
+</div>

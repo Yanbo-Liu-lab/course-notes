@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="home-hero">
+  <div class="home-hero__inner">
+    <div class="home-hero__copy">
+      <p class="home-hero__meta">吴家龙《弹性力学》第 3 版 · 第 1–7 章</p>
+      <h1 class="home-hero__title">弹性力学</h1>
+      <p class="home-hero__lede">把前七章重新串成一条问题链：概念从哪里来，方程在什么前提下成立，经典解答怎么用。</p>
+      <div class="home-hero__actions">
+        <a class="hero-btn hero-btn--primary" href="{{ '弹性力学/ch1/' | url }}">开始阅读</a>
+        <a class="hero-btn" href="#章节目录">章节目录</a>
+      </div>
+    </div>
+    <figure class="home-hero__plate">
+      <div class="arithmatex">\[
+      \sigma_{ij}=
+      \begin{pmatrix}
+      \sigma_{x} & \tau_{xy} & \tau_{xz}\\[4pt]
+      \tau_{yx} & \sigma_{y} & \tau_{yz}\\[4pt]
+      \tau_{zx} & \tau_{zy} & \sigma_{z}
+      \end{pmatrix}
+      \]</div>
+      <figcaption>一点的应力张量 · 第二章</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+  <article class="md-content__inner md-typeset">
+    {{ page.content }}
+  </article>
+</div>
+{% endblock %}
+

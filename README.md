@@ -35,15 +35,15 @@ bash site.sh build    # 只生成静态站点到 site/
 course-notes/
 ├── mkdocs.yml                阅读站点配置（MkDocs Material）
 ├── site.sh                   预览 / 构建站点
+├── overrides/home.html       首页模板（Hero 与公式版式）
 ├── docs/                     站点内容，同时也是笔记源文件
-│   ├── index.md              首页
-│   ├── about.md              关于
+│   ├── index.md              首页（课程介绍、章节目录、下载）
 │   ├── 弹性力学/
-│   │   ├── index.md          科目页（章节目录 + 下载）
 │   │   ├── ch1.md … ch7.md   各章正文
 │   │   └── pdf/              构建时复制的 PDF/Word（不进 git）
+│   ├── assets/favicon.svg    站点图标
 │   ├── javascripts/          MathJax 配置
-│   └── stylesheets/          中文字体与排版微调
+│   └── stylesheets/          纸墨配色与排版
 ├── 弹性力学/                 成品：整本 PDF、DOCX、分章节 PDF
 ├── 方法与工具/               生成与排版流水线
 │   ├── 制作流程.md
