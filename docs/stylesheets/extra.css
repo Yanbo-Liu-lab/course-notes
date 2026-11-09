@@ -1120,15 +1120,14 @@ html.motion-ready .reveal.is-visible {
 }
 
 /* 首页访问统计 */
-.home-stats {
-  margin: 2.4rem 0 1.2rem;
+.home-hero__stats {
+  margin: 1.2rem 0 0;
   font-family: var(--sans);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: var(--muted);
-  text-align: center;
 }
 
-.home-stats span {
+.home-hero__stats span {
   font-variant-numeric: tabular-nums;
 }

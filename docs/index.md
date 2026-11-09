@@ -88,10 +88,4 @@ hide:
   </a>
 </div>
 
-<p class="home-stats">
-  <span id="busuanzi_container_site_uv" style="display: none;">
-    已有 <span id="busuanzi_value_site_uv"></span> 人访问知枢 · 共 <span id="busuanzi_value_site_pv"></span> 次浏览
-  </span>
-</p>
-
 </div>
