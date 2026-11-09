@@ -1,7 +1,7 @@
 site_name: 知枢
 site_description: 知枢，大三专业课笔记。目前收录弹性力学、流体力学、振动力学与误差理论与数据处理，按知识逻辑组织的复习笔记
 site_author: 刘研博
-copyright: 个人复习笔记，依据教材整理
+copyright: 个人复习笔记，依据教材整理 · 访问统计由不蒜子提供
 
 docs_dir: docs
 site_dir: site
@@ -72,7 +72,7 @@ extra_javascript:
   - javascripts/motion.js
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-  - https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js
+  - javascripts/visit-counter.js
 
 extra:
   generator: false
