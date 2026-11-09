@@ -24,7 +24,7 @@ ensure_mkdocs() {
 
 prepare() {
   local subj dst
-  for subj in 弹性力学 流体力学; do
+  for subj in 弹性力学 流体力学 振动力学 误差理论与数据处理; do
     dst="$ROOT/docs/$subj/pdf"
     mkdir -p "$dst"
     cp "$ROOT/$subj"/*.pdf "$ROOT/$subj"/*.docx "$dst"/ 2>/dev/null || true

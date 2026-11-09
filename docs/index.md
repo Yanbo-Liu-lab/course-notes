@@ -68,6 +68,24 @@ hide:
       </span>
     </span>
   </a>
+
+  <a class="course-card" href="误差理论与数据处理/">
+    <span class="course-card__inner">
+      <span class="course-card__num">04</span>
+      <span class="course-card__body">
+        <span class="course-card__title">误差理论与数据处理</span>
+        <span class="course-card__meta">费业泰《误差理论与数据处理》第 7 版 · 第 1 章 · 考点整理</span>
+        <span class="course-card__desc">从真值、误差与修正值出发，梳理三类误差、精度指标、有效数字与引用误差计算，附考点清单和典型题。</span>
+        <span class="course-card__cta">进入课程<span class="course-card__arrow" aria-hidden="true">→</span></span>
+      </span>
+      <span class="course-card__plate">
+        <span class="arithmatex">\[
+        \Delta L = L - L_{0}
+        \]</span>
+        <span class="course-card__caption">误差的定义 · 第一章</span>
+      </span>
+    </span>
+  </a>
 </div>
 
 </div>
