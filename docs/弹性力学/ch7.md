@@ -130,7 +130,7 @@ $$
 \end{array}\right\}\tag{7-9}
 $$
 
-这种对称于坐标原点分布的应力称为**轴对称应力**。四项常数对应四种“基本成分”：$A$ 项是 $1/\rho^{2}$ 衰减型，$这一回复从“四项常数对应四种基本成分”处接着写下去。
+这种对称于坐标原点分布的应力称为**轴对称应力**。四项常数对应四种“基本成分”：$A$ 项是 $1/\rho^{2}$ 衰减型；其余三项的含义在下一节说明。
 
 ## 四、轴对称问题的完整解与位移的单值性
 
@@ -232,9 +232,11 @@ $$
 
 - 在内壁到外壁的整个区间，$\sigma_{\rho}<0$（压）、$\sigma_{\varphi}>0$（拉），即筒壁处于“径向受压、环向受拉”的状态；
 - $\sigma_{\varphi}$ 的最大值在内壁 $\rho=a$ 处：
-$$
-\left(\sigma_{\varphi}\right)_{\max}=\frac{q_{1}\left(a^{2}+b^{2}\right)}{b^{2}-a^{2}}\tag{7-15}
-$$
+
+    $$
+    \left(\sigma_{\varphi}\right)_{\max}=\frac{q_{1}\left(a^{2}+b^{2}\right)}{b^{2}-a^{2}}\tag{7-15}
+    $$
+
 - 该式在 $b\to a$ 时急剧增大，说明“壁很薄时环向应力远高于内压”这一趋势；但**原文未讨论薄壁圆筒的近似公式及厚壁判据**，需要时应另查薄壁理论。
 
 **适用前提**：等厚、长圆筒（端部效应不计）、内外壁面力均布、线弹性各向同性、小变形。平面应力或平面应变均可，差别只在 $E,\nu$ 的替换，而**应力解 (7-13) 本身与弹性常数无关**——这是本章一个值得注意的性质：轴对称拉梅解是“静定”的。
@@ -382,10 +384,12 @@ $$
 含 $\varphi\cos\varphi$、$\varphi\sin\varphi$ 的项仍是多值项，完整圆环中必须 $D=0$。原文用 (7-19) 处理两类预应力：
 
 - **径向细缝错开 $\delta$**：取缝下表面 $\varphi=0$、上表面 $\varphi=2\pi$，由 $\delta=\left(u_{\rho}\right)_{\varphi=2\pi}-\left(u_{\rho}\right)_{\varphi=0}$ 得 $\delta=-\dfrac{4D\pi}{E}$，与 $D$ 的表达式联立得所需力
-$$
-F=-\frac{NE\delta}{4\pi\left(a^{2}+b^{2}\right)}
-$$
-  代回 (7-18) 即得应力。
+
+    $$
+    F=-\frac{NE\delta}{4\pi\left(a^{2}+b^{2}\right)}
+    $$
+
+    代回 (7-18) 即得应力。
 - **切口两表面平行、距离 $\delta$ 的圆环合拢**：原文用了一个很漂亮的分解技巧——在环上再切一条水平径向缝，把切出的四分之一环平移 $\delta$ 使切口合拢，此时环内无应力；再迫使水平缝下表面反向错动 $\delta$ 并焊合，得到完整圆环。于是所求应力与前一情形**只差一个符号**。这类“先构造一个无应力状态、再把差额作为加载”的叠加思路，值得单独记住。
 
 ## 八、小圆孔的应力集中：把边界条件拆成两部分
@@ -596,30 +600,33 @@ $$
 ### 9.4 叠加：分布荷载、切向力与力偶
 
 - **分布荷载**：把 $\mathrm{d}F=q(\eta)\,\mathrm{d}\eta$ 当作集中力，注意 (7-24) 中的 $x$、$y$ 应换成求应力点与荷载作用点的铅垂、水平距离 $x$ 与 $y-\eta$，积分得
-$$
-\left.\begin{array}{l}
-\sigma_{x}=-\dfrac{2}{\pi}\displaystyle\int_{-b}^{a}\dfrac{qx^{3}\,\mathrm{d}\eta}{\left[x^{2}+\left(y-\eta\right)^{2}\right]^{2}}\\[8pt]
-\sigma_{y}=-\dfrac{2}{\pi}\displaystyle\int_{-b}^{a}\dfrac{qx\left(y-\eta\right)^{2}\,\mathrm{d}\eta}{\left[x^{2}+\left(y-\eta\right)^{2}\right]^{2}}\\[8pt]
-\tau_{xy}=-\dfrac{2}{\pi}\displaystyle\int_{-b}^{a}\dfrac{qx^{2}\left(y-\eta\right)\mathrm{d}\eta}{\left[x^{2}+\left(y-\eta\right)^{2}\right]^{2}}
-\end{array}\right\}\tag{7-27}
-$$
-  使用时须先把 $按前文，从“使用时须先把 $q$ 表示成 $\eta$ 的函数”接续。
 
-使用时须先把 $q$ 表示成 $\eta$ 的显式函数，再逐项积分；若 $q$ 为常数且积分区段对称，则可化为初等函数。这是“集中力解 + 叠加”这一套路的典型用法：集中力解像是格林函数，工程上真正有意义的分布荷载解都由它积分或求和而得。
+    $$
+    \left.\begin{array}{l}
+    \sigma_{x}=-\dfrac{2}{\pi}\displaystyle\int_{-b}^{a}\dfrac{qx^{3}\,\mathrm{d}\eta}{\left[x^{2}+\left(y-\eta\right)^{2}\right]^{2}}\\[8pt]
+    \sigma_{y}=-\dfrac{2}{\pi}\displaystyle\int_{-b}^{a}\dfrac{qx\left(y-\eta\right)^{2}\,\mathrm{d}\eta}{\left[x^{2}+\left(y-\eta\right)^{2}\right]^{2}}\\[8pt]
+    \tau_{xy}=-\dfrac{2}{\pi}\displaystyle\int_{-b}^{a}\dfrac{qx^{2}\left(y-\eta\right)\mathrm{d}\eta}{\left[x^{2}+\left(y-\eta\right)^{2}\right]^{2}}
+    \end{array}\right\}\tag{7-27}
+    $$
+
+    使用时须先把 $q$ 表示成 $\eta$ 的显式函数，再逐项积分；若 $q$ 为常数且积分区段对称，则可化为初等函数。这是“集中力解 + 叠加”这一套路的典型用法：集中力解像是格林函数，工程上真正有意义的分布荷载解都由它积分或求和而得。
 
 - **边界受任意方向集中力**：在 (7-21) 中取 $\alpha=\pi$ 即可，$\beta$ 自由。
 - **边界受切向集中力**：再取 $\beta=\dfrac{\pi}{2}$，得
-$$
-\sigma_{\rho}=-\frac{2F\sin\varphi}{\pi\rho},\qquad \sigma_{\varphi}=0,\qquad \tau_{\rho\varphi}=\tau_{\varphi\rho}=0\tag{7-28}
-$$
+
+    $$
+    \sigma_{\rho}=-\frac{2F\sin\varphi}{\pi\rho},\qquad \sigma_{\varphi}=0,\qquad \tau_{\rho\varphi}=\tau_{\varphi\rho}=0\tag{7-28}
+    $$
+
 - **边界受集中力偶**：在 (7-22) 中取 $\alpha=\pi$，得
-$$
-\left.\begin{array}{l}
-\sigma_{\rho}=\dfrac{2M\sin 2\varphi}{\pi\rho^{2}}\\[6pt]
-\sigma_{\varphi}=0\\[6pt]
-\tau_{\rho\varphi}=\tau_{\varphi\rho}=\dfrac{M\left(\cos 2\varphi+1\right)}{\pi\rho^{2}}
-\end{array}\right\}\tag{7-29}
-$$
+
+    $$
+    \left.\begin{array}{l}
+    \sigma_{\rho}=\dfrac{2M\sin 2\varphi}{\pi\rho^{2}}\\[6pt]
+    \sigma_{\varphi}=0\\[6pt]
+    \tau_{\rho\varphi}=\tau_{\varphi\rho}=\dfrac{M\left(\cos 2\varphi+1\right)}{\pi\rho^{2}}
+    \end{array}\right\}\tag{7-29}
+    $$
 
 这几种情形共用同一个特点：**应力状态是纯径向的**（$\sigma_{\varphi}=\tau_{\rho\varphi}=0$），只是径向应力对 $\varphi$ 的依赖不同（$\cos\varphi$、$\sin\varphi$、$\sin 2\varphi$ 等）。所以判断一个解是否属于这一族，看一眼 $\sigma_{\varphi}$ 是否为零即可。
 

@@ -95,15 +95,19 @@ $$
 这是重力场中**无粘性可压缩一维非定常**流的运动方程。两种简化：
 
 - 定常、忽略重力：利用 $\rho VA=$ 常数化简为
-$$
-V\,\mathrm{d}V+\frac{\mathrm{d}p}{\rho}=0 ,
-$$
-这是气体在变截面（收缩、缩放）管道中一维定常流动最常用的运动方程；
+
+    $$
+    V\,\mathrm{d}V+\frac{\mathrm{d}p}{\rho}=0 ,
+    $$
+
+    这是气体在变截面（收缩、缩放）管道中一维定常流动最常用的运动方程；
 - 等截面，记 $-g\cos\alpha=f_s$：
-$$
-\rho\Big(\frac{\partial V}{\partial t}+V\frac{\partial V}{\partial s}\Big)=\rho f_s-\frac{\partial p}{\partial s},
-$$
-它对可压缩和不可压缩流体**形式上相同**。
+
+    $$
+    \rho\Big(\frac{\partial V}{\partial t}+V\frac{\partial V}{\partial s}\Big)=\rho f_s-\frac{\partial p}{\partial s},
+    $$
+
+    它对可压缩和不可压缩流体**形式上相同**。
 
 **能量方程。** 同样取 $\tau=\mathrm{d}\tau$，忽略热辐射等热源项，令通过与控制面交换的热流量为 $Q_h$，体积力只有重力，$g\cdot V=-gV\,\mathrm{d}z/\mathrm{d}s$，压力作功项化为 $-\dfrac{\partial}{\partial s}(pVA)\mathrm{d}s$，整理得
 
@@ -114,19 +118,24 @@ $$
 这里 $e$ 是单位质量内能。令 $A=$ 常数即得沿流线的一维能量方程。它的三种简化对应三类流体：
 
 - **定常**（此时 $\rho VA=$ 常数）：
-$$
-\mathrm{d}\Big(e+\frac{p}{\rho}+\frac{V^2}{2}+gz\Big)=\frac{Q_h}{\rho VA},
-$$
-这是无粘性可压缩流体一维定常流的能量方程；
+
+    $$
+    \mathrm{d}\Big(e+\frac{p}{\rho}+\frac{V^2}{2}+gz\Big)=\frac{Q_h}{\rho VA},
+    $$
+
+    这是无粘性可压缩流体一维定常流的能量方程；
 - **定常、完全气体、绝热、忽略重力**（记焓 $h=e+p/\rho$）：
-$$
-h+\frac{V^2}{2}=\text{常数},\qquad \mathrm{d}h+V\,\mathrm{d}V=0 ,
-$$
-原文称之为**可压缩流动的伯努利方程**；
+
+    $$
+    h+\frac{V^2}{2}=\text{常数},\qquad \mathrm{d}h+V\,\mathrm{d}V=0 ,
+    $$
+
+    原文称之为**可压缩流动的伯努利方程**；
 - **定常、不可压缩、无粘性、无热交换**（$\mathrm{d}e=0$，$Q_h=0$，$\rho=$ 常数，$VA=$ 常数）：
-$$
-\frac{p}{\rho}+\frac{V^2}{2}+gz=\text{常数}.
-$$
+
+    $$
+    \frac{p}{\rho}+\frac{V^2}{2}+gz=\text{常数}.
+    $$
 
 最后这个就是**不可压缩流动的伯努利方程**的管流形式。注意它是从能量方程得到的，并且用了一维假设；下一节将从运动方程重新推出它，届时会发现并不需要一维，只需要“沿同一条流线”。
 
@@ -186,10 +195,12 @@ $$
 
 1. **体积力有势**：存在势函数 $U$ 使 $\boldsymbol{f}=-\nabla U$（直角坐标下 $f_x=-\partial U/\partial x$ 等）；
 2. **正压流体**：密度只是压力的函数 $\rho=f(p)$，从而可引入正压函数
-$$
-P=\int\frac{\mathrm{d}p}{\rho},\qquad \nabla P=\frac{\nabla p}{\rho}.
-$$
-不可压缩流场、完全气体的等温流场与绝热（无粘时即等熵）流场都属正压流场。
+
+    $$
+    P=\int\frac{\mathrm{d}p}{\rho},\qquad \nabla P=\frac{\nabla p}{\rho}.
+    $$
+
+    不可压缩流场、完全气体的等温流场与绝热（无粘时即等熵）流场都属正压流场。
 
 代入后得
 
@@ -689,14 +700,17 @@ $\boldsymbol{r}$ 为某参考点到 $\mathrm{d}\tau$ 或 $\mathrm{d}A$ 的矢径
 
 - $\tau$ 内动量矩不随时间变化：$\displaystyle\oint_A(\boldsymbol{r}\times\boldsymbol{V})(\rho\boldsymbol{V}\cdot\boldsymbol{n})\mathrm{d}A=\sum\boldsymbol{M}$；
 - 再加一进一出、截面上参数均匀、定常：
-$$
-Q_{m2}(\boldsymbol{r}_2\times\boldsymbol{V}_2)-Q_{m1}(\boldsymbol{r}_1\times\boldsymbol{V}_1)=\sum\boldsymbol{M},
-$$
-$\boldsymbol{r}_1,\boldsymbol{r}_2$ 是同一参考点到进出口截面形心的矢径；
+
+    $$
+    Q_{m2}(\boldsymbol{r}_2\times\boldsymbol{V}_2)-Q_{m1}(\boldsymbol{r}_1\times\boldsymbol{V}_1)=\sum\boldsymbol{M},
+    $$
+
+    $\boldsymbol{r}_1,\boldsymbol{r}_2$ 是同一参考点到进出口截面形心的矢径；
 - 再加“忽略体积力和控制面上表面力的合力矩，或其合力矩为零”：
-$$
-Q_m\big[(\boldsymbol{r}_2\times\boldsymbol{V}_2)-(\boldsymbol{r}_1\times\boldsymbol{V}_1)\big]=\boldsymbol{M}_0 .
-$$
+
+    $$
+    Q_m\big[(\boldsymbol{r}_2\times\boldsymbol{V}_2)-(\boldsymbol{r}_1\times\boldsymbol{V}_1)\big]=\boldsymbol{M}_0 .
+    $$
 
 ### 径流式涡轮机的欧拉方程
 

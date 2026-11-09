@@ -115,14 +115,18 @@ $$f_{vx}\triangle S_{abc}-\sigma_x\triangle S_{bMc}-\tau_{yx}\triangle S_{aMc}-\
 三处关键处理：
 
 1. **面积投影关系**：设斜面外法线 $\boldsymbol v$ 的方向余弦为 $l,m,n$，则
-$$\triangle S_{bMc}=\triangle S_{abc}\,l,\quad \triangle S_{aMc}=\triangle S_{abc}\,m,\quad \triangle S_{aMb}=\triangle S_{abc}\,n$$
+
+    $$\triangle S_{bMc}=\triangle S_{abc}\,l,\quad \triangle S_{aMc}=\triangle S_{abc}\,m,\quad \triangle S_{aMb}=\triangle S_{abc}\,n$$
+
 2. **体积力是高阶微量**：体力项正比于 $\triangle S_{abc}\Delta h$，比面积项多一个 $\Delta h$，令 $\Delta h\to0$ 时消失。这是“应力只由面力平衡决定、与体力无关”的数学理由。
 3. 除以 $\triangle S_{abc}$，三个方向各得一式。
 
 ### 5.3 结论
 
 $$f_{vx}=\sigma_x l+\tau_{yx}m+\tau_{zx}n$$
+
 $$f_{vy}=\tau_{xy}l+\sigma_y m+\tau_{zy}n$$
+
 $$f_{vz}=\tau_{xz}l+\tau_{yz}m+\sigma_z n$$
 
 指标形式为 $f_{vi}=\sigma_{ji}n_j$；用了切应力互等后也写作 $f_{vi}=\sigma_{ij}n_j$。这就是斜截面应力公式（柯西公式）。
@@ -154,7 +158,9 @@ $$\sigma_v=\sigma_x l^2+\sigma_y m^2+\sigma_z n^2+2\tau_{xy}lm+2\tau_{yz}mn+2\ta
 由 $\sum F_x=0$，合并同类项、除以 $\mathrm dx\mathrm dy\mathrm dz$，得第一式；同理由 $\sum F_y=0,\sum F_z=0$ 得其余两式：
 
 $$\frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+\frac{\partial\tau_{zx}}{\partial z}+F_x=0$$
+
 $$\frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+\frac{\partial\tau_{zy}}{\partial z}+F_y=0$$
+
 $$\frac{\partial\tau_{xz}}{\partial x}+\frac{\partial\tau_{yz}}{\partial y}+\frac{\partial\sigma_z}{\partial z}+F_z=0$$
 
 即 $\sigma_{ij,j}+F_i=0$，称**平衡微分方程**（纳维方程）。
@@ -178,7 +184,9 @@ $$\tau_{yz}=\tau_{zy},\qquad \tau_{xz}=\tau_{zx},\qquad \tau_{xy}=\tau_{yx}$$
 对表面处的微分四面体重复 §2-3 的推理，只是把斜面上的应力矢量换成给定的面力 $\bar f_i$，得
 
 $$\bar f_x=\sigma_x l+\tau_{yx}m+\tau_{zx}n$$
+
 $$\bar f_y=\tau_{xy}l+\sigma_y m+\tau_{zy}n$$
+
 $$\bar f_z=\tau_{xz}l+\tau_{yz}m+\sigma_z n$$
 
 即 $\bar f_i=\sigma_{ij}n_j$，称**应力边界条件**。它与斜截面公式形式完全相同，区别只在**语义**：斜截面公式是由应力求“面内力”，边界条件是由应力去“匹配”给定的外载；未知量是应力分量，方程是代数约束（对边界上的每一点）。
@@ -207,7 +215,8 @@ $$\bar f_z=\tau_{xz}l+\tau_{yz}m+\sigma_z n$$
 
 1. **先求面内力在老系中的分量**。垂直于 $x'$ 轴的微分面，对老系而言是一个斜截面，其外法线即 $x'$ 方向、方向余弦为 $(l_1,m_1,n_1)$，故由斜截面公式得 $f_{x'x},f_{x'y},f_{x'z}$。
 2. **再投影到新轴**。用 $\boldsymbol f_{x'}$ 与新轴单位矢量的点乘得到新分量：
-$$\sigma_{x'}=f_{x'x}l_1+f_{x'y}m_1+f_{x'z}n_1,\quad\text{etc.}$$
+
+    $$\sigma_{x'}=f_{x'x}l_1+f_{x'y}m_1+f_{x'z}n_1,\quad\text{etc.}$$
 
 代回整理得二次型形式的表达式，如
 
@@ -232,7 +241,9 @@ $$\sigma_{i'j'}=\sigma_{ij}n_{i'i}n_{j'j}$$
 若只讨论平面（$Oy'$ 与 $Oy$ 成 $\varphi$ 角），方向余弦取 $\cos\varphi,-\sin\varphi$ 与 $\sin\varphi,\cos\varphi$，代入得上式即
 
 $$\sigma_{x'}=\sigma_x\cos^2\varphi+\sigma_y\sin^2\varphi-2\tau_{xy}\cos\varphi\sin\varphi$$
+
 $$\sigma_{y'}=\sigma_x\sin^2\varphi+\sigma_y\cos^2\varphi+2\tau_{xy}\cos\varphi\sin\varphi$$
+
 $$\tau_{x'y'}=(\sigma_x-\sigma_y)\cos\varphi\sin\varphi+\tau_{xy}(\cos^2\varphi-\sin^2\varphi)$$
 
 原文指出：这就是材料力学中用来解释莫尔圆的二次应力转换式。需要说明的是，本章并未展开莫尔圆（应力圆）的作图与极值讨论，只在此处点出 (2-9) 与它的关系；三维主应力圆、应力圆上的极点法等属于后续或材料力学的内容，本章不予涉及。若要与材料力学对照，可把 (2-9) 理解为一个“同一点、两个方位”之间的代数桥梁：$\varphi$ 变时，$(\sigma_{x'},\tau_{x'y'})$ 走出的轨迹在 $\sigma$–$\tau$ 平面上是一条圆，这正是应力圆能成立的代数根据。
@@ -260,7 +271,9 @@ $$f_{vx}=\sigma l,\qquad f_{vy}=\sigma m,\qquad f_{vz}=\sigma n$$
 另一方面由斜截面公式，$f_{vi}=\sigma_{ij}n_j$。两式联立、移项：
 
 $$(\sigma_x-\sigma)l+\tau_{yx}m+\tau_{zx}n=0$$
+
 $$\tau_{xy}l+(\sigma_y-\sigma)m+\tau_{zy}n=0$$
+
 $$\tau_{xz}l+\tau_{yz}m+(\sigma_z-\sigma)n=0$$
 
 这是关于 $(l,m,n)$ 的**线性齐次代数方程组**。它是主方向所满足的方程。
@@ -278,7 +291,9 @@ $$\sigma^3-I_1\sigma^2+I_2\sigma-I_3=0$$
 其中
 
 $$I_1=\sigma_x+\sigma_y+\sigma_z$$
+
 $$I_2=\sigma_y\sigma_z+\sigma_z\sigma_x+\sigma_x\sigma_y-\tau_{yz}^2-\tau_{zx}^2-\tau_{xy}^2$$
+
 $$I_3=\begin{vmatrix}\sigma_x&\tau_{yx}&\tau_{zx}\\ \tau_{xy}&\sigma_y&\tau_{zy}\\ \tau_{xz}&\tau_{yz}&\sigma_z\end{vmatrix}$$
 
 $I_1,I_2,I_3$ 依次称为第一、第二、第三**应力张量不变量**。对照三个量的结构可以看出：$I_1$ 是主对角线之和（迹），$I_3$ 是行列式，$I_2$ 是三个二阶主子式之和——这正是矩阵的三个标准不变量，不是巧合，而是“特征方程的系数由矩阵本身决定”的直接结果。
@@ -342,6 +357,7 @@ $$f_{vx}=\sigma_1 l,\qquad f_{vy}=\sigma_2 m,\qquad f_{vz}=\sigma_3 n$$
 于是
 
 $$\sigma_v=\sigma_1 l^2+\sigma_2 m^2+\sigma_3 n^2$$
+
 $$\tau_v^2=f_v^2-\sigma_v^2=\sigma_1^2l^2+\sigma_2^2m^2+\sigma_3^2n^2-(\sigma_1l^2+\sigma_2m^2+\sigma_3n^2)^2$$
 
 这一步之所以能写得这么干净，全靠“坐标轴与主方向重合”这个选择——它把六个分量压成三个。这也提示了一个一般策略：**讨论极值问题时先转到主轴系**。
