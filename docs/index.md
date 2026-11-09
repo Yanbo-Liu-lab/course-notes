@@ -50,6 +50,24 @@ hide:
       </span>
     </span>
   </a>
+
+  <a class="course-card" href="振动力学/">
+    <span class="course-card__inner">
+      <span class="course-card__num">03</span>
+      <span class="course-card__body">
+        <span class="course-card__title">振动力学</span>
+        <span class="course-card__meta">邢誉峰《振动力学》· 第 1–2 章 · 配图 5 张</span>
+        <span class="course-card__desc">从单自由度到多自由度：固有频率、阻尼、共振、模态叠加与动力消振器，面向零基础逐式讲解。</span>
+        <span class="course-card__cta">进入课程<span class="course-card__arrow" aria-hidden="true">→</span></span>
+      </span>
+      <span class="course-card__plate">
+        <span class="arithmatex">\[
+        m\ddot{x}+c\dot{x}+kx=0
+        \]</span>
+        <span class="course-card__caption">单自由度振动方程 · 第一章</span>
+      </span>
+    </span>
+  </a>
 </div>
 
 </div>
