@@ -1120,7 +1120,7 @@ html.motion-ready .reveal.is-visible {
 }
 
 /* 首页访问统计 */
-.home-stats {
+.md-typeset .home-stats {
   margin: 2.4rem 0 1.2rem;
   font-family: var(--sans);
   font-size: 0.7rem;
@@ -1129,6 +1129,6 @@ html.motion-ready .reveal.is-visible {
   text-align: center;
 }
 
-.home-stats span {
+.md-typeset .home-stats span {
   font-variant-numeric: tabular-nums;
 }
