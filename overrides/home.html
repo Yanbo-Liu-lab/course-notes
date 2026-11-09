@@ -10,11 +10,6 @@
       <div class="home-hero__actions">
         <a class="hero-btn hero-btn--primary" href="#课程">浏览课程</a>
       </div>
-      <p class="home-hero__stats">
-        <span id="busuanzi_container_site_uv" style="display: none;">
-          已有 <span id="busuanzi_value_site_uv"></span> 人访问知枢 · 共 <span id="busuanzi_value_site_pv"></span> 次浏览
-        </span>
-      </p>
     </div>
 
     <aside class="home-index" aria-label="课程索引">
@@ -38,7 +33,6 @@
     </aside>
   </div>
 </section>
-<script src="{{ 'javascripts/visit-counter.js' | url }}"></script>
 {% endblock %}
 
 {% block container %}
@@ -47,4 +41,5 @@
     {{ page.content }}
   </article>
 </div>
+<script src="{{ 'javascripts/visit-counter.js' | url }}"></script>
 {% endblock %}
