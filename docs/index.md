@@ -74,8 +74,8 @@ hide:
       <span class="course-card__num">04</span>
       <span class="course-card__body">
         <span class="course-card__title">误差理论与数据处理</span>
-        <span class="course-card__meta">费业泰《误差理论与数据处理》第 7 版 · 全书 7 章 · 速通 + 第 1 章详细</span>
-        <span class="course-card__desc">期末速通版：七章考点地图、必背公式、常考题型与易错点；第 1 章另有详细版和教材作业题答案。</span>
+        <span class="course-card__meta">费业泰《误差理论与数据处理》第 7 版 · 全书 7 章 · 速通 + 第 1 章精讲</span>
+        <span class="course-card__desc">期末速通版：七章考点地图、必背公式、常考题型与易错点；第 1 章另有精讲版和教材作业题答案。</span>
         <span class="course-card__cta">进入课程<span class="course-card__arrow" aria-hidden="true">→</span></span>
       </span>
       <span class="course-card__plate">
