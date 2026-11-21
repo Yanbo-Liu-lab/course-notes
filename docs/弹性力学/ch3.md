@@ -452,3 +452,180 @@ $\tfrac12\omega_i$ 是微元体角位移矢量的分量，$\omega_i$ 本身则�
 归纳起来，本章提供的是一条从运动学出发的完整链条：**位移场 → 相对位移张量 → （对称化）应变张量＋（反对称化）转动 → 几何方程 → 转轴变换与任意方向伸长率 → 主应变与不变量 → 体应变 → 协调方程**。链条上每一环都只用了几何与连续性，没有一处用到材料性质，因此它的适用范围远超线弹性理论；但也正因为如此，链条止于“可能的变形场”，至于哪种变形场实际发生，必须交给应力理论、本构方程和边界条件共同回答。
 
 最后交代一条本章未覆盖的边界：以上全部结论都建立在小变形前提上。当转动与位移梯度不再是小量时，应变与位移的关系需要保留非线性项（有限变形理论），本章的线性几何方程与协调方程不再适用——这一情形原文未展开，此处仅作提示。
+
+## 十一、例题选解
+
+以下三题覆盖本章最常考的考点：主应变与应变不变量、应变协调方程校验（含待定常数关系）、由应变积分求位移，分别改编自教材习题 3-7、3-13、3-12（个别数据按原题订正为确定数值，题干改写为自包含表述）。每题给完整解答，点评指出最容易出错的一步。
+
+**例题 3-1（主应变、应变主方向与体应变）**　小变形条件下，物体内某点的应变分量为 $\varepsilon_x=1.0\times10^{-3}$、$\varepsilon_y=0.5\times10^{-3}$、$\varepsilon_z=-0.1\times10^{-3}$、$\gamma_{xy}=0.6\times10^{-3}$、$\gamma_{yz}=\gamma_{xz}=0$。求该点的主应变、应变主方向与体应变。（改编自教材习题 3-7）
+
+**解**　前提：小变形；切应变进入特征方程时须折半为张量分量 $\varepsilon_{xy}=\tfrac12\gamma_{xy}$（正文 4.2 节）。因 $\gamma_{xz}=\gamma_{yz}=0$，$z$ 向与面内任一方向的切应变均为零，$z$ 轴就是一个应变主方向，$\varepsilon_z=-0.1\times10^{-3}$ 已是三个主应变之一；其余两个主方向落在 $Oxy$ 面内。
+
+先按正文 6.3 节算不变量（交叉项以 $\gamma_{ij}$ 出现，公式自带 $\tfrac14$ 因子）：
+
+$$
+J_1=\varepsilon_x+\varepsilon_y+\varepsilon_z=1.4\times10^{-3}
+$$
+
+$$
+J_2=\varepsilon_y\varepsilon_z+\varepsilon_z\varepsilon_x+\varepsilon_x\varepsilon_y-\tfrac14\left(\gamma_{yz}^2+\gamma_{xz}^2+\gamma_{xy}^2\right)
+=\left(-0.05-0.10+0.50\right)\times10^{-6}-0.09\times10^{-6}=2.6\times10^{-7}
+$$
+
+$$
+J_3=\varepsilon_z\left(\varepsilon_x\varepsilon_y-\tfrac14\gamma_{xy}^2\right)
+=-0.1\times10^{-3}\times0.41\times10^{-6}=-4.1\times10^{-11}
+$$
+
+特征方程 $\varepsilon^3-J_1\varepsilon^2+J_2\varepsilon-J_3=0$ 必含因子 $\left(\varepsilon-\varepsilon_z\right)$，面内部分降为二次方程，解得
+
+$$
+\varepsilon_{1,2}=\frac{\varepsilon_x+\varepsilon_y}{2}\pm\sqrt{\left(\frac{\varepsilon_x-\varepsilon_y}{2}\right)^2+\left(\frac{\gamma_{xy}}{2}\right)^2}
+=\left(0.75\pm0.391\right)\times10^{-3}
+$$
+
+$$
+\varepsilon_1=1.1405\times10^{-3},\qquad
+\varepsilon_2=0.3595\times10^{-3},\qquad
+\varepsilon_3=-0.1000\times10^{-3}
+$$
+
+主方向由 $\tan2\theta=\dfrac{\gamma_{xy}}{\varepsilon_x-\varepsilon_y}=\dfrac{0.6}{0.5}=1.2$ 给出 $2\theta=50.2^\circ$、$\theta=25.1^\circ$。$\tan2\theta$ 同时给出相差 $90^\circ$ 的两个方向；因 $\varepsilon_x>\varepsilon_y$，代数值最大的 $\varepsilon_1$ 偏向 $x$ 轴，故
+
+$$
+(l_1,m_1,n_1)=(\cos25.1^\circ,\ \sin25.1^\circ,\ 0)=(0.9056,\ 0.4242,\ 0)
+$$
+
+$$
+(l_2,m_2,n_2)=(-0.4242,\ 0.9056,\ 0),\qquad (l_3,m_3,n_3)=(0,\ 0,\ 1)
+$$
+
+用两条独立途径验算。其一，把 $\varepsilon_1$ 方向代入任意方向伸长率公式（正文第五节）$\varepsilon_r=\varepsilon_x l^2+\varepsilon_y m^2+\gamma_{xy}lm$，得 $\left(0.8201+0.0900+0.2305\right)\times10^{-3}=1.1406\times10^{-3}$，与 $\varepsilon_1$ 的差异只来自方向余弦的舍入；$\varepsilon_2$ 方向代入同理吻合。其二，以三个主方向为新轴作转轴变换（正文第五节），切应变分量 $\gamma_{1'2'}=\gamma_{2'3'}=\gamma_{3'1'}$ 全部为零，正应变恰为 $\varepsilon_1,\varepsilon_2,\varepsilon_3$。另核对 $J_1=\varepsilon_1+\varepsilon_2+\varepsilon_3=1.4\times10^{-3}$、$J_3=\varepsilon_1\varepsilon_2\varepsilon_3=-4.1\times10^{-11}$，与按分量算出的值相同。
+
+体应变（正文第七节）：$\theta=J_1=1.4\times10^{-3}>0$，该点微元体膨胀。顺带得最大工程切应变 $\gamma_{\max}=\varepsilon_1-\varepsilon_3=1.24\times10^{-3}$，发生在与 $\varepsilon_1$、$\varepsilon_3$ 主方向成 $45^\circ$ 的方向对之间。
+
+**点评**　考点是"特征方程—不变量—主方向"的完整流程。最易错的一步是**因子 2**：特征方程与不变量公式的交叉项一律是 $\tfrac12\gamma_{ij}$，若把 $\gamma_{xy}=0.6\times10^{-3}$ 不折半直接填进应变张量的非对角元，面内"半径" $\sqrt{\left(\frac{\varepsilon_x-\varepsilon_y}{2}\right)^2+\left(\frac{\gamma_{xy}}{2}\right)^2}$ 会被算成 $0.650\times10^{-3}$（正确值 $0.391\times10^{-3}$），$\varepsilon_1$ 误得 $1.400\times10^{-3}$，偏大近 23%。其次是 $\tan2\theta$ 的方向归属：两个解相差 $90^\circ$，哪个配 $\varepsilon_1$ 必须用"主应变偏向代数值较大的正应变方向"判别，或干脆代回伸长率公式验算。还要记住主方向指**变形前**的方向（正文第九节辨析 5）。自检办法：$J_1$ 既等于三个正应变之和，又等于三个主应变之和，还等于体应变——三个数对不上，先查折半与符号。
+
+**例题 3-2（应变协调方程校验与待定常数）**　设物体（单连通）内给定应变分量
+
+$$
+\varepsilon_x=A_0+A_1\left(x^2+y^2\right)+\left(x^4+y^4\right),\qquad
+\varepsilon_y=B_0+B_1\left(x^2+y^2\right)+\left(x^4+y^4\right)
+$$
+
+$$
+\gamma_{xy}=C_0+C_1xy\left(x^2+y^2+C_2\right),\qquad
+\varepsilon_z=\gamma_{yz}=\gamma_{xz}=0,
+$$
+
+其中 $A_0,A_1,B_0,B_1,C_0,C_1,C_2$ 为常数。问它们满足什么关系时，这组应变分量才是一种可能的应变状态？（改编自教材习题 3-13）
+
+**解**　前提：小变形、位移单值连续（单连通物体上协调方程是充要条件，见正文 8.3 节）。判断标准只有一条：六个应变分量必须满足圣维南协调方程（正文 8.1 节），缺一不可。
+
+先观察结构再动手：所有分量都不含 $z$，且 $\varepsilon_z=\gamma_{yz}=\gamma_{xz}=0$，故协调方程的六式中，凡对 $z$ 求导或含 $z$ 向分量的式子两边恒为零——第二至第六式自动满足，只需校验第一式：
+
+$$
+\frac{\partial^2\varepsilon_x}{\partial y^2}+\frac{\partial^2\varepsilon_y}{\partial x^2}=\frac{\partial^2\gamma_{xy}}{\partial x\partial y}.
+$$
+
+逐项求导：
+
+$$
+\frac{\partial^2\varepsilon_x}{\partial y^2}=2A_1+12y^2,\qquad
+\frac{\partial^2\varepsilon_y}{\partial x^2}=2B_1+12x^2,\qquad
+\frac{\partial^2\gamma_{xy}}{\partial x\partial y}=C_1\left(3x^2+3y^2+C_2\right).
+$$
+
+代入并整理，等式成为
+
+$$
+\left(12-3C_1\right)\left(x^2+y^2\right)+2A_1+2B_1-C_1C_2=0 .
+$$
+
+它要对物体内**一切** $(x,y)$ 成立，只能逐项为零：
+
+$$
+C_1=4,\qquad A_1+B_1=2C_2 .
+$$
+
+$A_0,B_0,C_0$ 不出现在方程中，不受限制——它们是应变中的常数部分，对应位移场的线性部分（均匀应变），任何均匀应变状态天然协调。
+
+按单连通前提，满足上述条件后还应能积出单值位移，直接构造来验证充分性。取 $w=0$、$A_1=2C_2-B_1$，令
+
+$$
+u=A_0x+A_1\left(\frac{x^3}{3}+xy^2\right)+\frac{x^5}{5}+xy^4+C_0y,\qquad
+v=B_0y+B_1\left(x^2y+\frac{y^3}{3}\right)+x^4y+\frac{y^5}{5},
+$$
+
+代回几何方程逐式核对：$\partial u/\partial x=\varepsilon_x$、$\partial v/\partial y=\varepsilon_y$ 显然；而
+
+$$
+\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}
+=2A_1xy+4xy^3+C_0+2B_1xy+4x^3y
+=C_0+2(A_1+B_1)xy+4xy\left(x^2+y^2\right)
+$$
+
+代入 $A_1+B_1=2C_2$ 恰为 $C_0+4xy\left(x^2+y^2+C_2\right)=\gamma_{xy}$；其余三个分量同样逐式吻合。位移场确实存在且单值（多项式），充分性成立。
+
+**结论**：$C_1=4$ 且 $A_1+B_1=2C_2$（$A_0,B_0,C_0$ 任意）时，该组应变分量是可能的应变状态。
+
+**点评**　考点是协调方程的代入校验与"比较系数"定参数。最易错的一步是**六个方程里只有第一式非平凡**——不先看结构而逐式硬算，既费时又容易在含 $z$ 的式子上抄错；反过来，若题目改成 $\varepsilon_z\neq0$ 或分量含 $z$，后五式就要逐个查，不能照搬"只查第一式"。其次是系数比较：$x^4$ 项贡献 $12x^2$，$C_1x^3y$ 的混合导数贡献 $3C_1x^2$，两边相除才得 $C_1=4$，粗心会写成 $C_1=12$。最后，"可能的应变状态"在单连通物体上等价于可积出单值位移（充分性），多连通物体则还要补跨截面位移连续条件（正文 8.4 节）——本题若物体带孔，光有这两条关系还不够。自检办法：像解中那样把位移场构造出来代回几何方程，能构造出来才是真正"可能"。
+
+**例题 3-3（由应变积分求位移）**　均质等直杆竖直悬挂，仅在自重作用下变形。取下端自由端截面形心为原点，$z$ 轴沿杆轴竖直向上，$x$、$y$ 为截面内坐标，材料密度 $\rho$，重力加速度 $g$，弹性模量 $E$、泊松比 $\nu$（长度以 m 计，各量均为 SI 单位）。已知其应变分量为
+
+$$
+\varepsilon_x=\varepsilon_y=-\nu\frac{\rho gz}{E},\qquad
+\varepsilon_z=\frac{\rho gz}{E},\qquad
+\gamma_{yz}=\gamma_{xz}=\gamma_{xy}=0 ,
+$$
+
+（这确是悬挂杆自重拉伸的应变场，应力分析属第四章的内容，此处直接当作已知应变处理。）试求位移分量 $u,v,w$（积分常数不需定出），并说明横截面变形后的形状。（改编自教材习题 3-12）
+
+**解**　前提：小变形；杆为单连通物体且位移单值连续。由正文 8.3 节，先验协调方程——六个分量中正应变至多是 $z$ 的一次函数、切应变全为零，圣维南六式两边逐项代入全为零，协调方程满足，故单值位移场必存在，且积分与路径无关。
+
+记 $k=\nu\rho g/E$、$a=\rho g/E$。由几何方程，$\partial u/\partial x=\varepsilon_x=-kz$ 对 $x$ 积分（$y,z$ 视为参数），$\partial v/\partial y$、$\partial w/\partial z$ 同理，得
+
+$$
+u=-kzx+f(y,z),\qquad
+v=-kzy+g(x,z),\qquad
+w=\frac{a}{2}z^2+h(x,y),
+$$
+
+三个待定函数由三个切应变方程确定。由 $\gamma_{xy}=0$：
+
+$$
+\frac{\partial f}{\partial y}+\frac{\partial g}{\partial x}=0 .
+$$
+
+第一项只含 $y,z$，第二项只含 $x,z$，要对一切 $x,y$ 成立只能共同等于一个只含 $z$ 的函数 $\varphi(z)$，故 $f=\varphi(z)y+F(z)$，$g=-\varphi(z)x+G(z)$。代入 $\gamma_{xz}=0$：
+
+$$
+-kx+\varphi'(z)y+F'(z)+\frac{\partial h}{\partial x}=0 .
+$$
+
+$h$ 不含 $z$，故含 $z$ 的项必须自己抵消：$\varphi'(z)=c$（常数）、$F'(z)=d$（常数），剩下 $\partial h/\partial x=kx-cy-d$，积分得 $h=\tfrac{k}{2}x^2-cxy-dx+P(y)$。同理由 $\gamma_{yz}=0$ 得 $h=\tfrac{k}{2}y^2+cxy-ey+Q(x)$（$G'(z)=e$ 为常数）。两个 $h$ 恒等，交叉项 $-cxy$ 与 $+cxy$ 并存强制 $c=0$，其余按 $x$、$y$ 分离合并，得 $h=\tfrac{k}{2}\left(x^2+y^2\right)-dx-ey+w_0$。代回整理（$c=0$ 使 $\varphi$ 退化为常数 $\omega_0$）：
+
+$$
+u=-kzx+u_0+\omega_0y+dz,\qquad
+v=-kzy+v_0-\omega_0x+ez,
+$$
+
+$$
+w=\frac{a}{2}z^2+\frac{k}{2}\left(x^2+y^2\right)+w_0-dx-ey .
+$$
+
+六个积分常数 $u_0,v_0,w_0,\omega_0,d,e$ 中，前三者是刚体平移；后三者代入几何方程恰好全为零（读者可自验），是刚体小转动，转动矢量为 $\left(-e,\,d,\,-\omega_0\right)$。六个常数恰对应刚体的六个自由度——"任意常数不需定出"正是这个意思：协调方程保证位移**单值**而不保证**唯一**，刚体部分要靠边界条件（如固定某点）确定（正文第九节辨析 6）。
+
+去掉刚体部分，特解为
+
+$$
+u=-\frac{\nu\rho g}{E}xz,\qquad
+v=-\frac{\nu\rho g}{E}yz,\qquad
+w=\frac{\rho g}{2E}z^2+\frac{\nu\rho g}{2E}\left(x^2+y^2\right).
+$$
+
+把它代回全部六个几何方程逐式核对（含六个刚体常数的一般解同样核对），六式全部恒等成立；又按正文 3.3 节的三段式组装 $\mathrm{d}u,\mathrm{d}v,\mathrm{d}w$，从原点沿三条不同路径积分，得到的端点位移完全相同——印证了"单连通＋协调 ⇒ 积分与路径无关"。
+
+截面形状：在 $z=\text{常数}$ 的横截面上，各点变形后的 $w$ 坐标为 $\dfrac{\rho g}{2E}z^2+\dfrac{\nu\rho g}{2E}\left(x^2+y^2\right)$，截面变成以杆轴为对称轴的旋转抛物面，**不再保持平面**；横向收缩 $u=-kzx$ 的系数随 $z$ 线性增大，越靠近悬挂端收缩越多。连这样简单的载荷，平截面假设也只是材料力学意义上的近似。
+
+**点评**　考点是"由应变求位移"的积分流程（正文 4.3 节所说的难方向）与刚体不定性。最易错的一步在 $h(x,y)$：若凭"对称性"认为 $w$ 与 $x,y$ 无关而取 $h=0$，则 $\gamma_{xz}=\partial u/\partial z+\partial w/\partial x=-kx\neq0$，与给定切应变为零矛盾——$w$ 中的 $\frac{\nu\rho g}{2E}(x^2+y^2)$ 项是被切应变方程"逼出来"的，丢掉它整组解不成立；这正是 $z$ 向纤维伸长彼此相同、截面仍要翘曲的原因。其次是分离变量中的逻辑：$\varphi'(z)$、$F'(z)$、$G'(z)$ 被逼成常数、交叉项系数 $c$ 被两个切应变方程联立逼成零，都不是直觉而是方程的强制。自检办法：一是代回六式几何方程；二是取 $\nu=0$，解应退化为 $u=v=0$、$w=\rho gz^2/2E$——无泊松效应即无横向收缩、无翘曲，截面保持平面。

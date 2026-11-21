@@ -662,3 +662,98 @@ $$
 - **在半平面问题中求“绝对沉陷”**：无基准面时只有相对沉陷 (7-26) 有意义。
 
 至此，本章的逻辑可以一句话概括：**先按边界形状换一套语言，把三大类方程翻译过去；再用“角度因子由载荷定、径向幂次由量纲定”的规则挑选应力函数；最后用边界条件、整体平衡与位移单值性三类约束定常数，并随时交代解在集中力点、尖劈顶点和完整/不完整环之间的适用边界。**
+
+## 十二、例题选解
+
+以下三题覆盖正文未展开而考试常见的三类问题：轴对称体力问题（旋转圆盘）、按载荷形式与量纲选应力函数（尖劈侧面受均布剪力）、轴对称剪切加位移边界条件（圆环外缘受均布剪力、内缘固定）。例题 7-1 为自编题（考点是第三节轴对称路线在非常体力下的推广），例题 7-2、7-3 分别改编自教材习题 7-7、7-10（均改写为不依赖原图的自包含表述）。每题给完整解答，点评指出最容易出错的一步。
+
+**例题 7-1（等厚度旋转圆盘）**　半径为 $b$ 的等厚度实心薄圆盘，材料密度为 $\rho_{m}$（加下标以区别于极径 $\rho$），弹性常数为 $E$、$\nu$，以匀角速度 $\omega$ 绕中心轴旋转，边缘不受面力，角速度恒定（故无切向惯性力）。求盘内应力分量与径向位移，并指出危险点。
+
+**解**　薄圆盘按平面应力问题处理（厚盘须作 $E\to\frac{E}{1-\nu^{2}}$、$\nu\to\frac{\nu}{1-\nu}$ 的替换）。几何与受载均轴对称，故 $u_{\varphi}=0$、$u_{\rho}=u_{\rho}(\rho)$。本题与厚壁圆筒的本质差别在于：离心体力 $F_{\rho}=\rho_{m}\omega^{2}\rho$ 随 $\rho$ 变化，不是常体力，式 (7-6) 及应力函数 (7-7) 的前提（体力不计）不满足，应改用位移解法——先解位移，再回代求应力。
+
+轴对称下式 (7-4) 化为 $\varepsilon_{\rho}=\dfrac{\mathrm{d}u_{\rho}}{\mathrm{d}\rho}$、$\varepsilon_{\varphi}=\dfrac{u_{\rho}}{\rho}$、$\gamma_{\rho\varphi}=0$，代入物理方程 (7-5) 解出应力，再代入平衡方程 (7-3) 第一式（保留体力项），整理得欧拉型方程
+
+$$
+\frac{\mathrm{d}^{2}u_{\rho}}{\mathrm{d}\rho^{2}}+\frac{1}{\rho}\frac{\mathrm{d}u_{\rho}}{\mathrm{d}\rho}-\frac{u_{\rho}}{\rho^{2}}
+=-(1-\nu^{2})\frac{\rho_{m}\omega^{2}}{E}\rho
+$$
+
+通解为 $u_{\rho}=C_{1}\rho+\dfrac{C_{2}}{\rho}-\dfrac{(1-\nu^{2})\rho_{m}\omega^{2}}{8E}\rho^{3}$。实心盘要求盘心位移与应力有限，故 $C_{2}=0$。代回物理方程得应力，再用边缘自由条件 $\left(\sigma_{\rho}\right)_{\rho=b}=0$ 定出 $C_{1}=\dfrac{(1-\nu)(3+\nu)}{8E}\rho_{m}\omega^{2}b^{2}$，于是
+
+$$
+\sigma_{\rho}=\frac{3+\nu}{8}\rho_{m}\omega^{2}\left(b^{2}-\rho^{2}\right),\qquad
+\sigma_{\varphi}=\frac{\rho_{m}\omega^{2}}{8}\left[\left(3+\nu\right)b^{2}-\left(1+3\nu\right)\rho^{2}\right],\qquad
+\tau_{\rho\varphi}=0
+$$
+
+$$
+u_{\rho}=\frac{\left(1-\nu\right)\rho_{m}\omega^{2}}{8E}\left[\left(3+\nu\right)b^{2}-\left(1+\nu\right)\rho^{2}\right]\rho .
+$$
+
+校核：把应力代回含体力的平衡方程 (7-3) 与非常体力下的协调条件 $\nabla^{2}\left(\sigma_{\rho}+\sigma_{\varphi}\right)=-2\left(1+\nu\right)\rho_{m}\omega^{2}$ 逐项验算均满足；令 $\omega=0$ 时应力与位移全为零；盘心处 $\sigma_{\rho}=\sigma_{\varphi}$（各向等拉点）。盘心处两应力同时取最大值 $\dfrac{3+\nu}{8}\rho_{m}\omega^{2}b^{2}$，故危险点在盘心，不在边缘。
+
+**点评**　最易错的一步是套用式 (7-11) 那类“轴对称应力公式”——它以体力不计为前提，旋转问题必须回到平衡方程 (7-3) 把离心力 $F_{\rho}=\rho_{m}\omega^{2}\rho$ 写进去，解法路线从应力函数换成位移。其次是 $C_{2}/\rho$ 项：实心盘为使盘心有限必须弃去；若盘带中心小孔则应保留，且孔边 $\sigma_{\varphi}$ 随孔径减小趋于盘心值的两倍——与第八节孔边应力集中是同一物理机制。自检办法：$\omega=0$ 时全场为零；外缘 $\sigma_{\rho}=0$ 而 $\sigma_{\varphi}\neq 0$（自由边界只要求面力为零，不要求应力分量全为零）。
+
+**例题 7-2（尖劈两侧受均布剪力）**　顶角为 $\alpha$、向下伸向无穷的尖劈（两条侧边为 $\varphi=\pm\dfrac{\alpha}{2}$ 的径向直线），两侧面同时受均布剪力 $q$（单位面积），方向均沿侧面**背离尖顶**，侧面无法向面力，体力不计。求应力分量（改编自教材习题 7-7）。
+
+**解**　平面应力或平面应变皆可（应力解不含 $E,\nu$）。本题载荷只有 $q$ 一个有量纲参数，$\alpha$、$\varphi$ 无量纲，而应力的量纲为 $\mathrm{ML}^{-1}\mathrm{T}^{-2}$，与 $q$ 相同——故应力只能**与 $\rho$ 无关**，只能是 $q\cdot N\left(\alpha,\varphi\right)$ 的形式。这与第九节集中力情形（应力 $\propto 1/\rho$）形成对照：载荷集度与应力同量纲时 $\rho$ 的幂次为零。由 $\sigma_{\varphi}=\partial^{2}U/\partial\rho^{2}$ 反推，$U$ 只能取 $\rho^{2}f\left(\varphi\right)$ 的形式（$\ln\rho$、$1/\rho^{2}$ 型项都会引入 $\rho$ 依赖，弃去）。
+
+代入双调和方程 (7-8) 得 $f''''+4f''=0$，通解 $f=A+B\varphi+C\cos 2\varphi+D\sin 2\varphi$。载荷关于中心线 $\varphi=0$ 对称（两侧剪力都背离尖顶），故应力分布应对称：$\sigma_{\rho}$、$\sigma_{\varphi}$ 为偶函数、$\tau_{\rho\varphi}$ 为奇函数，由此 $B=D=0$（$B\varphi$ 项还是多值项，尖劈虽不闭合、但对称性已排除它）。于是取
+
+$$
+U=\rho^{2}\left(A+C\cos 2\varphi\right)
+$$
+
+由 (7-7) 求得 $\sigma_{\rho}=2A-2C\cos 2\varphi$，$\sigma_{\varphi}=2A+2C\cos 2\varphi$，$\tau_{\rho\varphi}=2C\sin 2\varphi$。边界条件：两侧面 $\left(\sigma_{\varphi}\right)_{\varphi=\pm\frac{\alpha}{2}}=0$；剪力方面，在 $\varphi=+\dfrac{\alpha}{2}$ 面上切向面力分量等于 $\left(\tau_{\rho\varphi}\right)_{\varphi=\frac{\alpha}{2}}=q$，在 $\varphi=-\dfrac{\alpha}{2}$ 面上外法线反向，切向面力为 $-\left(\tau_{\rho\varphi}\right)_{\varphi=-\frac{\alpha}{2}}=q$，即
+
+$$
+2A+2C\cos\alpha=0,\qquad 2C\sin\alpha=q .
+$$
+
+解出 $C=\dfrac{q}{2\sin\alpha}$、$A=-\dfrac{q\cos\alpha}{2\sin\alpha}$，代回得
+
+$$
+\sigma_{\rho}=-\frac{q\left(\cos\alpha+\cos 2\varphi\right)}{\sin\alpha},\qquad
+\sigma_{\varphi}=\frac{q\left(\cos 2\varphi-\cos\alpha\right)}{\sin\alpha},\qquad
+\tau_{\rho\varphi}=\frac{q\sin 2\varphi}{\sin\alpha}
+$$
+
+校核：应力代回平衡方程 (7-3) 与协调条件 (7-6) 均恒满足；任取半径 $\rho$ 的圆柱面割出楔顶隔离体，两侧面剪力的合力 $2q\rho\cos\dfrac{\alpha}{2}$（沿中心线正向）与圆柱面上的面力合力等值反向，且对尖顶的合力矩为零，整体平衡成立。
+
+**点评**　本题的关键一步是**量纲分析定幂次**：只有 $q$ 一个载荷参数时应力必须与 $\rho$ 无关，于是 $U$ 取 $\rho^{2}f\left(\varphi\right)$——若误套第九节集中力情形的 $U=\rho f\left(\varphi\right)$（那是力 $F$ 的量纲），全盘皆错。其次是侧面剪力边界条件的符号：两个侧面的外法线分别为 $\pm e_{\varphi}$ 方向，同向（都背离尖顶）的剪力对应 $\tau_{\rho\varphi}$ 在两面上取**异号**，写成同号会矛盾无解。自检办法：令 $\varphi=0$，则 $\tau_{\rho\varphi}=0$（对称轴上无切应力，必然）；再令 $\alpha=\dfrac{\pi}{2}$，则 $\left(\sigma_{\rho}\right)_{\varphi=0}=-q$，即直角尖劈在对称轴上处于单向压缩，物理上合理。
+
+**例题 7-3（圆环外缘受均布剪力、内缘固定）**　内半径 $a$、外半径 $b$ 的薄圆环形板（厚度取 1），内壁 $\rho=a$ 完全固定（该圆周上位移为零），外壁 $\rho=b$ 受沿环向均布的切向面力 $q$（单位面积）作用，体力不计。求应力分量与位移（改编自教材习题 7-10）。
+
+**解**　薄板按平面应力处理（平面应变须作 $E,\nu$ 替换）。几何与受载都不随 $\varphi$ 改变（外载合力为零、对中心合力偶为 $2\pi b^{2}q$），属**回转对称**问题：应力与位移只依赖于 $\rho$。注意这类“对称”允许剪应力存在——与式 (7-11) 那种反射对称（$\tau_{\rho\varphi}\equiv 0$）不同，本题载荷是绕轴力偶，$\tau_{\rho\varphi}$ 恰是主角。
+
+外载无任何径向、法向成分，故设 $u_{\rho}=0$、$u_{\varphi}=u_{\varphi}(\rho)$。由几何方程 (7-4)：$\varepsilon_{\rho}=0$、$\varepsilon_{\varphi}=0$，而
+
+$$
+\gamma_{\rho\varphi}=\frac{\mathrm{d}u_{\varphi}}{\mathrm{d}\rho}-\frac{u_{\varphi}}{\rho},
+$$
+
+其中 $-\dfrac{u_{\varphi}}{\rho}$ 正是第二节讲过的“扣掉刚体转动”项，在本题是实质性的。代入物理方程 (7-5) 得 $\sigma_{\rho}=\sigma_{\varphi}=0$、$\tau_{\rho\varphi}=G\gamma_{\rho\varphi}$（$G=\dfrac{E}{2(1+\nu)}$），再代入平衡方程 (7-3) 第二式（$\sigma_{\varphi}$ 与 $\varphi$ 无关，$\partial\sigma_{\varphi}/\partial\varphi=0$）：
+
+$$
+\frac{\mathrm{d}\tau_{\rho\varphi}}{\mathrm{d}\rho}+\frac{2\tau_{\rho\varphi}}{\rho}=0
+\quad\Longrightarrow\quad
+\tau_{\rho\varphi}=\frac{C}{\rho^{2}} .
+$$
+
+第一式因 $\sigma_{\rho}=\sigma_{\varphi}=0$ 自动满足。外壁剪力条件 $\left(\tau_{\rho\varphi}\right)_{\rho=b}=q$ 定出 $C=qb^{2}$，故
+
+$$
+\sigma_{\rho}=\sigma_{\varphi}=0,\qquad
+\tau_{\rho\varphi}=\frac{qb^{2}}{\rho^{2}} .
+$$
+
+位移由 $\gamma_{\rho\varphi}=\tau_{\rho\varphi}/G$ 积分：$\dfrac{\mathrm{d}u_{\varphi}}{\mathrm{d}\rho}-\dfrac{u_{\varphi}}{\rho}=\dfrac{qb^{2}}{G\rho^{2}}$，通解 $u_{\varphi}=C_{1}\rho-\dfrac{qb^{2}}{2G\rho}$。内壁固定 $u_{\varphi}(a)=0$ 定出 $C_{1}=\dfrac{qb^{2}}{2Ga^{2}}$，于是
+
+$$
+u_{\rho}=0,\qquad
+u_{\varphi}=\frac{qb^{2}}{2G}\left(\frac{\rho}{a^{2}}-\frac{1}{\rho}\right)=\frac{\left(1+\nu\right)qb^{2}}{E}\cdot\frac{\rho^{2}-a^{2}}{a^{2}\rho}.
+$$
+
+校核：应力代回 (7-3) 两式恒满足；$\left(\tau_{\rho\varphi}\right)_{\rho=b}=q$、$u_{\varphi}(a)=0$（$u_{\rho}\equiv0$ 使径向固定自动满足）逐条成立；内壁反力偶 $2\pi a^{2}\cdot\dfrac{qb^{2}}{a^{2}}=2\pi qb^{2}$ 与外载力偶平衡；$u_{\varphi}$ 只含 $\rho$、不含 $\varphi$ 的多值项，单值性无虞；令 $q=0$ 全场为零。应力解与 $E,\nu$ 无关（内壁固定只影响位移、不改变应力），$\tau_{\rho\varphi}\propto 1/\rho^{2}$ 与式 (7-9) 中 $A$ 项同属一个衰减族。
+
+**点评**　最易错的一步是漏掉 $\gamma_{\rho\varphi}$ 中的 $-\dfrac{u_{\varphi}}{\rho}$：若误写为 $\gamma=\mathrm{d}u_{\varphi}/\mathrm{d}\rho$，不但位移积错，代回平衡方程也无法自洽。其次是误以为“轴对称 $\Rightarrow\tau=0$”——式 (7-11) 的前提是几何与受载关于过轴的平面反射对称，本题载荷是力偶（反对称），剪应力才是主角。另有一个漂亮的自检：单元体刚体转角 $\omega=\dfrac{1}{2\rho}\dfrac{\mathrm{d}\left(\rho u_{\varphi}\right)}{\mathrm{d}\rho}=\dfrac{qb^{2}}{2Ga^{2}}$ 为常数——整个环的变形恰为“均匀刚体转动 $C_{1}$ 叠加 $1/\rho$ 型剪切”，内壁固定只是把这个刚体转动定下来；外壁位移 $u_{\varphi}(b)=\dfrac{qb^{2}}{2G}\left(\dfrac{b}{a^{2}}-\dfrac{1}{b}\right)$ 由此立得。

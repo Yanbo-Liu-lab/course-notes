@@ -33,7 +33,7 @@ def parse_chapters(spec, workdir):
     """'1-7' / '1,2,5' / None（自动发现）→ 章号列表。"""
     if spec:
         nums = []
-        for part in spec.split(','):
+        for part in re.split(r'[,\s]+', spec.strip()):
             part = part.strip()
             if '-' in part:
                 a, b = part.split('-', 1)

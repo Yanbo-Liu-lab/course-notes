@@ -533,3 +533,161 @@ $$\boldsymbol P=\begin{bmatrix}-p&0&0\\0&-p&0\\0&0&-p\end{bmatrix}=-p\boldsymbol
 | $\boldsymbol P=-p\boldsymbol I$，$\boldsymbol p_n=-p\boldsymbol n$ | **仅**静止流体或运动无粘流体 | 静压各向等值、垂直指向作用面 |
 
 最后一句提醒：上表每一行的前提列都不是装饰。复习时如果只记得公式而丢掉前提，最容易犯的错就是把 $\boldsymbol P=-p\boldsymbol I$ 用到粘性流动上、把 $\tau=\mu\,\mathrm du/\mathrm dy$ 用到非一维或非牛顿的情形、把 $\nabla\cdot\boldsymbol V=0$ 直接当作“任何流体都不可压缩”的普适结论。
+
+## 18. 例题选解
+
+以下三题覆盖本章最常考的三类计算：粘性计算（牛顿粘性定律加受力平衡）、流线与迹线微分方程求解、随体导数与加速度（含有旋无旋判别），分别改编自教材习题 1.36、1.20、1.12（第三题在原题基础上增编一问；第二题原题中的常数 $a$ 改记为 $A$，以免与正文的拉格朗日坐标 $(a,b,c)$ 混淆；条件均改写为不依赖原图的自包含表述）。每题给完整解答，点评指出最容易出错的一步。
+
+**例题 1-1（粘性计算：油膜中的等速下滑）**　一轴套长 $H=20\ \mathrm{cm}$、内径 $D=5.04\ \mathrm{cm}$、重量 $G=6.8\ \mathrm{N}$，同心套在直径 $d=5\ \mathrm{cm}$ 的铅垂立轴上，轴与轴套的环形间隙中充满动力粘度 $\mu=0.8\ \mathrm{Pa\cdot s}$ 的润滑油。不计空气阻力，求轴套在自重作用下沿立轴同心等速下滑的速度。（改编自教材习题 1.36）
+
+**解**　前提：油为牛顿流体，间隙内为层流。环形间隙的径向宽度
+
+$$
+\delta=\frac{D-d}{2}=0.02\ \mathrm{cm}=2\times10^{-4}\ \mathrm{m},
+$$
+
+且 $\delta/d=0.004\ll1$，故可把环形间隙展开为两块平行平板间的流动：立轴表面是固定板，轴套内表面是以速度 $V$（待求）沿轴向运动的板。间隙两端均通大气，沿运动方向无压强差，由附着条件（第 6 节）速度剖面为线性（库埃特流动），剪切应变率与切应力在间隙内为常数：
+
+$$
+\frac{\mathrm{d}u}{\mathrm{d}y}=\frac{V}{\delta},\qquad \tau=\mu\frac{V}{\delta}.
+$$
+
+“等速”意味着加速度为零，重力与油膜作用于轴套内表面的粘性力平衡：
+
+$$
+G=\tau A=\mu\frac{V}{\delta}\,\pi dH
+$$
+
+（$\delta\ll d$，受剪圆柱面面积按 $\pi dH$ 计，用 $\pi DH$ 计的差异见点评）。解出
+
+$$
+V=\frac{G\delta}{\mu\pi dH}
+=\frac{6.8\times2\times10^{-4}}{0.8\times\pi\times0.05\times0.2}
+\approx5.4\times10^{-2}\ \mathrm{m/s},
+$$
+
+即轴套约以 $V\approx5.4\ \mathrm{cm/s}$ 匀速下滑。校核：$\tau=\mu V/\delta\approx216\ \mathrm{Pa}$，$A=\pi dH\approx3.14\times10^{-2}\ \mathrm{m^2}$，$\tau A\approx6.8\ \mathrm{N}=G$，平衡成立。
+
+**点评**　考点是牛顿粘性定律中三个量——切应力、速度梯度、受剪面积——的正确取法。最易错的一步是间隙宽度：$\delta$ 是径向间隙 $(D-d)/2=0.02\ \mathrm{cm}$，不是直径之差 $0.04\ \mathrm{cm}$——直径差被平摊在轴的两侧，取错直接让结果差一倍。其次是面积：严格说受剪面是轴套内表面 $\pi DH$，相应速度为 $5.37\ \mathrm{cm/s}$，与按 $\pi dH$ 算的 $5.41\ \mathrm{cm/s}$ 只差 $0.8\%$，两者都约 $5.4\ \mathrm{cm/s}$（与书末答案一致），这正是 $\delta\ll d$ 时曲率可忽略的体现。还有一处前提不能丢：“等速”把动力学问题化成了力平衡问题——轴套从静止起滑时先加速，油膜阻力随速度增大，直到阻力等于重力才趋于这一末速度（对运动方程作数值积分，速度确实收敛到该值）。自检方向：$V$ 与 $\mu$ 成反比、与 $\delta$ 成正比，油越粘、间隙越小滑得越慢，符合直觉。
+
+**例题 1-2（流线与迹线：一阶线性微分方程的求解）**　已知速度场
+
+$$
+u=Ax+t^{2},\qquad v=-Ay-t^{2},\qquad w=0,
+$$
+
+其中 $A$ 为非零常数。求：(1) 时刻 $t$ 的流线簇；(2) $t=0$ 时位于 $(x,y)=(x_{0},y_{0})$ 的流体质点的迹线。（改编自教材习题 1.20）
+
+**解**　该流动是非定常的（$\partial u/\partial t=2t$ 一般不为零），流线与迹线必须分别按各自的微分方程求解（第 11.2 节）。
+
+(1) 流线。流线方程为 $\dfrac{\mathrm{d}x}{u}=\dfrac{\mathrm{d}y}{v}$，积分时把 $t$ 当作常参数：
+
+$$
+\frac{\mathrm{d}x}{Ax+t^{2}}=\frac{\mathrm{d}y}{-Ay-t^{2}} .
+$$
+
+$t$ 固定时两个变量已经分离，分别积分：
+
+$$
+\frac{1}{A}\ln\left(Ax+t^{2}\right)=-\frac{1}{A}\ln\left(Ay+t^{2}\right)+C,
+$$
+
+整理得流线簇
+
+$$
+\left(Ax+t^{2}\right)\left(Ay+t^{2}\right)=c .
+$$
+
+沿此曲线隐函数求导得 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\dfrac{Ay+t^{2}}{Ax+t^{2}}=\dfrac{v}{u}$，确为流线。
+
+(2) 迹线。迹线须求解第 11.1 节的方程组
+
+$$
+\frac{\mathrm{d}x}{\mathrm{d}t}=Ax+t^{2},\qquad \frac{\mathrm{d}y}{\mathrm{d}t}=-Ay-t^{2},
+$$
+
+注意此时 $t$ 是自变量，不能再当常数。两个方程各只含一个未知函数，是互相独立的一阶线性非齐次方程，可分别用积分因子求解。以 $x$ 方程为例，两边乘 $\mathrm{e}^{-At}$：
+
+$$
+\frac{\mathrm{d}}{\mathrm{d}t}\left(x\,\mathrm{e}^{-At}\right)=t^{2}\mathrm{e}^{-At},
+$$
+
+分部积分两次得 $\displaystyle\int t^{2}\mathrm{e}^{-At}\mathrm{d}t=-\mathrm{e}^{-At}\left(\frac{t^{2}}{A}+\frac{2t}{A^{2}}+\frac{2}{A^{3}}\right)$，代回整理：
+
+$$
+x=c_{1}\mathrm{e}^{At}-\frac{1}{A^{3}}\left(A^{2}t^{2}+2At+2\right).
+$$
+
+同理，$y$ 方程乘积分因子 $\mathrm{e}^{At}$ 解得
+
+$$
+y=c_{2}\mathrm{e}^{-At}-\frac{1}{A^{3}}\left(A^{2}t^{2}-2At+2\right).
+$$
+
+代入初始条件 $t=0$ 时 $(x,y)=(x_{0},y_{0})$，得 $c_{1}=x_{0}+2/A^{3}$、$c_{2}=y_{0}+2/A^{3}$，故所求迹线为
+
+$$
+x=\left(x_{0}+\frac{2}{A^{3}}\right)\mathrm{e}^{At}-\frac{1}{A^{3}}\left(A^{2}t^{2}+2At+2\right),\qquad
+y=\left(y_{0}+\frac{2}{A^{3}}\right)\mathrm{e}^{-At}-\frac{1}{A^{3}}\left(A^{2}t^{2}-2At+2\right).
+$$
+
+**点评**　考点正是第 11.2 节那句话：流线方程里 $t$ 是参变量（积分时当常数），迹线方程里 $t$ 是自变量。最易错的一步是写完 $\dfrac{\mathrm{d}x}{u}=\dfrac{\mathrm{d}y}{v}=\mathrm{d}t$ 之后仍把 $t^{2}$ 当常数“分离变量”去积分——那样得到的曲线既不是流线也不是迹线；迹线只能老老实实解一阶线性方程。积分因子法中特解多项式 $\left(A^{2}t^{2}\pm2At+2\right)/A^{3}$ 的符号在两次分部积分中最容易弄错，把闭式解代回原方程验证残差为零即可自检。另一个值得注意的现象：$t=0$ 时流线化为 $xy=c/A^{2}$（双曲线簇），而迹线是指数与二次多项式之和，两者明显不同——非定常流动中流线与迹线一般不重合（第 11.2 节特性 3）。注意 $t=0$ 时 $\partial u/\partial t$ 恰好瞬时为零也改变不了这一点：定常要求所考察时间区间内 $\partial/\partial t\equiv0$，而不是某一时刻碰巧为零（第 15 节 (3) 的辨析）。
+
+**例题 1-3（随体导数：当地加速度、迁移加速度与有旋无旋判别）**　设速度场
+
+$$
+u=4t-\frac{2y}{x^{2}+y^{2}},\qquad v=\frac{2x}{x^{2}+y^{2}},\qquad w=0
+$$
+
+（原点除外，该处速度无定义）。求：(1) 当地加速度场；(2) $t=0$ 时位于点 $(1,1)$ 的流体质点的加速度；(3) 判断该流动是否不可压缩、是否有旋。（改编自教材习题 1.12，第 (3) 问为增编）
+
+**解**　(1) 当地加速度是速度场对时间的偏导数（第 9 节）：
+
+$$
+\frac{\partial u}{\partial t}=4,\qquad \frac{\partial v}{\partial t}=0,
+$$
+
+即 $\partial\boldsymbol V/\partial t=4\boldsymbol i$，流场的非定常性全部来自 $4t$ 这一项。
+
+(2) 质点加速度是速度的随体导数。$w=0$ 且各量不依赖 $z$，含 $w$ 与 $\partial/\partial z$ 的项全部为零：
+
+$$
+a_x=\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y},\qquad
+a_y=\frac{\partial v}{\partial t}+u\frac{\partial v}{\partial x}+v\frac{\partial v}{\partial y}.
+$$
+
+先算四个空间偏导数：
+
+$$
+\frac{\partial u}{\partial x}=\frac{4xy}{(x^{2}+y^{2})^{2}},\quad
+\frac{\partial u}{\partial y}=\frac{-2(x^{2}-y^{2})}{(x^{2}+y^{2})^{2}},\quad
+\frac{\partial v}{\partial x}=\frac{2(y^{2}-x^{2})}{(x^{2}+y^{2})^{2}},\quad
+\frac{\partial v}{\partial y}=\frac{-4xy}{(x^{2}+y^{2})^{2}} .
+$$
+
+在 $t=0$、$(x,y)=(1,1)$ 处：$u=-2\cdot\dfrac{1}{2}=-1$，$v=2\cdot\dfrac{1}{2}=1$；$\partial u/\partial x=1$，$\partial u/\partial y=0$，$\partial v/\partial x=0$，$\partial v/\partial y=-1$。代入：
+
+$$
+a_x=4+(-1)\times1+1\times0=3,\qquad
+a_y=0+(-1)\times0+1\times(-1)=-1 .
+$$
+
+即该质点此刻的加速度为 $\boldsymbol a=3\boldsymbol i-\boldsymbol j$（沿质点轨迹对速度作数值求导，同样得 $(3,-1)$）。
+
+(3) 用第 12 节的运动学判据。散度：
+
+$$
+\nabla\cdot\boldsymbol V=\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}
+=\frac{4xy}{(x^{2}+y^{2})^{2}}-\frac{4xy}{(x^{2}+y^{2})^{2}}=0,
+$$
+
+涡量：
+
+$$
+\omega_z=\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}
+=\frac{2(y^{2}-x^{2})}{(x^{2}+y^{2})^{2}}+\frac{2(x^{2}-y^{2})}{(x^{2}+y^{2})^{2}}=0 .
+$$
+
+故除原点（奇点）外，流动处处不可压缩（$\nabla\cdot\boldsymbol V=0$，第 12.1 节判据）且无旋（$\boldsymbol\omega=\boldsymbol 0$，第 13 节 (5)）。
+
+**点评**　本题三个层次务必分开：当地加速度 $(4,0)$、随体加速度 $(3,-1)$、涡量 $\boldsymbol 0$。最易错的一步是把当地加速度当成质点加速度——迁移项 $u\,\partial u/\partial x+v\,\partial u/\partial y$ 把 $a_x$ 从 $4$ 改成 $3$、把 $a_y$ 从 $0$ 改成 $-1$，漏掉迁移项正是第 9 节末尾提醒的错误；且迁移加速度来自速度场的空间不均匀，与流动是否定常无关（定常收缩管流中它同样存在）。第二个易错点是由“无旋”反推“加速度为零”——无旋说的是微团不旋转（$\boldsymbol\Omega=\boldsymbol 0$），与质点是否加速毫无关系，本题就是反例：无旋流动里该质点照样以 $|\boldsymbol a|=\sqrt{10}$ 加速运动。第三个易错点是忘记排除原点：$2x/(x^{2}+y^{2})$ 型分量在原点发散，属于第 11.2 节流线唯一性的例外点（奇点），一切判别只在去掉原点后的区域内成立。顺带一提，速度场的定常部分 $\left(-2y/(x^{2}+y^{2}),\,2x/(x^{2}+y^{2})\right)$ 正是一个势涡——“势涡无旋但速度、加速度均不为零”是第 13 节抽象结论的一个具体例子。

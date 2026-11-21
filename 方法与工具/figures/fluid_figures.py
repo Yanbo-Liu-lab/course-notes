@@ -634,12 +634,187 @@ def fig_ch5_cylinder():
     save(fig, "ch5_cylinder.png")
 
 
+def _pipe_turb(eta, eta_c=0.15, re_tau=800.0):
+    """充分发展湍流的示意速度剖面 u/U_max。
+
+    eta: 到管轴的距离 / r0（0 在管轴，1 在壁面）。
+    近壁用「线性底层 + 对数律」，管轴附近换成曲率为零的二次核心，
+    使剖面在管轴处斜率为零且处处不低于层流抛物线。
+    """
+    eta = np.asarray(eta, dtype=float)
+    yw = np.clip(1.0 - eta, 0.0, 1.0)          # 壁面距离 / r0
+    yp = yw * re_tau
+    up = np.where(yp <= 11.6, yp,
+                  2.5 * np.log(np.maximum(yp, 11.6)) + 5.5)
+    umax = 2.5 * np.log(re_tau) + 5.5
+    f = up / umax                              # 对数律部分，f(eta=0)=1
+
+    # 管轴附近的二次核心：与对数律在 eta_c 处值、斜率均连续
+    ywc = 1.0 - eta_c
+    fc = (2.5 * np.log(ywc * re_tau) + 5.5) / umax
+    slope = -(2.5 / ywc) / umax                # df/deta（负值）
+    B = -slope / (2.0 * eta_c)
+    core = (fc + B * eta_c ** 2) - B * eta ** 2
+    prof = np.where(eta < eta_c, core, f)
+    return prof / prof.max()                   # 归一化到管轴处为 1
+
+
+def fig_ch6_profiles():
+    """圆管充分发展层流与湍流的速度剖面对比。"""
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.9),
+                             gridspec_kw={"width_ratios": [1.0, 1.2]})
+
+    # ---------- (a) 剖面对比：u/U_max ~ r/r0 ----------
+    ax = axes[0]
+    eta = np.linspace(0, 1, 400)
+    lam = 1 - eta ** 2                         # 层流抛物线
+    tur = _pipe_turb(eta)                      # 湍流钝化剖面
+    ax.plot(lam, eta, color=ACCENT, lw=1.8, label="层流：抛物线")
+    ax.plot(tur, eta, color=INK2, lw=1.8, ls=(0, (5, 2.5)),
+            label="湍流：对数律 + 底层")
+    open_axes(ax)
+    ax.set_xlim(0, 1.06)
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel(r"$u/U_{\max}$", color=INK2, fontsize=9.5)
+    ax.set_ylabel(r"$r/r_0$（自管轴起算）", color=INK2, fontsize=9)
+    ax.set_yticks([0, 0.5, 1.0])
+    ax.set_yticklabels(["0（管轴）", "0.5", "1（管壁）"])
+    ax.legend(frameon=False, fontsize=8.3, loc="center left",
+              bbox_to_anchor=(0.04, 0.30), handlelength=2.2, labelcolor=INK2)
+    ax.annotate("粘性底层（线性）", xy=(0.44, 0.988), xytext=(0.30, 0.845),
+                fontsize=8, color=MUTED, ha="left",
+                arrowprops=dict(arrowstyle="->", color=MUTED, lw=0.8,
+                                shrinkA=1, shrinkB=1))
+    ax.text(0.98, 0.98, "(a)", transform=ax.transAxes, fontsize=9,
+            color=MUTED, ha="right", va="top", zorder=9,
+            bbox=dict(facecolor=PAPER, edgecolor="none", pad=1.2))
+
+    # ---------- (b) 两种流态的管内示意 ----------
+    ax = axes[1]
+    blank(ax, (0, 4.3), (-0.05, 3.15))
+    xw0, xw1 = 0.45, 3.95                      # 管壁起止
+    xsec, L = 0.72, 2.55                       # 剖面所在截面、箭头最大长度
+
+    def draw_pipe(c, a, prof, color, name):
+        wall_hatch(ax, xw0, xw1, c + a, direction=1, n=16)
+        wall_hatch(ax, xw0, xw1, c - a, direction=-1, n=16)
+        ys = np.linspace(c - a + 0.012, c + a - 0.012, 11)
+        us = prof((np.abs(ys - c)) / a)
+        for yy, uu in zip(ys, us):
+            if uu > 0.04:
+                arrow(ax, (xsec, yy), (xsec + L * uu, yy),
+                      color=color, lw=1.0, ms=6)
+        ee = np.linspace(0, a, 160)
+        ax.plot(xsec + L * prof(ee / a), c + ee, color=color, lw=1.4)
+        ax.plot(xsec + L * prof(ee / a), c - ee, color=color, lw=1.4)
+        label(ax, (xw0 + xw1) / 2, c + a + 0.30, name, size=8.6, color=color)
+
+    draw_pipe(2.30, 0.42, lambda t: 1 - t ** 2, ACCENT, "层流：抛物线剖面")
+    draw_pipe(0.70, 0.42, lambda t: _pipe_turb(t), INK2, "湍流：钝化剖面 + 随机脉动")
+
+    # 湍流脉动（限制在下管道内部，避免穿过管壁）
+    rng = np.random.default_rng(7)
+    c_lo, a_lo = 0.70, 0.42
+    for _ in range(14):
+        px = rng.uniform(xsec + 0.55, xw1 - 0.25)
+        py = rng.uniform(c_lo - 0.25, c_lo + 0.25)
+        dx, dy = rng.normal(0, 0.075, 2)
+        py2 = float(np.clip(py + dy, c_lo - a_lo + 0.06, c_lo + a_lo - 0.06))
+        arrow(ax, (px, py), (px + dx, py2), color=MUTED, lw=0.7, ms=5)
+    label(ax, 4.05, 1.55, "→ 流向", size=8.2, color=MUTED, ha="right")
+    panel(ax, "(b)")
+    caption(ax, "图 6-1　充分发展圆管流动：层流抛物线剖面与湍流钝化剖面的对比。", y=-0.055)
+    save(fig, "ch6_profiles.png")
+
+
+def _colebrook(re, rough):
+    """柯罗布鲁克公式：1/√λ = -2 lg(Δ/(3.7 d) + 2.51/(Re√λ))，定点迭代求解。"""
+    re = np.asarray(re, dtype=float)
+    x = np.full_like(re, 5.0)                  # x = 1/√λ 的初值
+    for _ in range(60):
+        x = -2.0 * np.log10(rough / 3.7 + 2.51 * x / re)
+    return 1.0 / x ** 2
+
+
+def fig_ch6_nikuradse():
+    """尼古拉兹实验五分区示意（λ–Re 双对数）。"""
+    fig, ax = plt.subplots(figsize=(7.8, 4.5))
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(1e3, 1.6e8)
+    ax.set_ylim(0.004, 0.30)
+
+    # 五个区的 Re 分界（Ⅲ/Ⅳ、Ⅳ/Ⅴ 的真实分界随 Δ/d 移动，此处取名义值）
+    b12, b23, b34, b45 = 2320.0, 4000.0, 1e5, 1e6
+    for b in (b12, b23, b34, b45):
+        ax.axvline(b, color=MUTED, lw=0.8, ls=(0, (2, 2.5)), zorder=1)
+    ax.axvspan(b12, b23, color=RULE, alpha=0.55, lw=0, zorder=0)
+
+    # Ⅰ 层流区 λ=64/Re
+    r1 = np.linspace(1e3, b12, 60)
+    ax.plot(r1, 64.0 / r1, color=ACCENT, lw=1.9, zorder=4)
+    # Ⅲ 湍流光滑区（布拉修斯）
+    r3 = np.logspace(np.log10(b23), np.log10(b34), 120)
+    ax.plot(r3, 0.3164 / r3 ** 0.25, color=INK2, lw=1.9, zorder=4)
+    # 光滑管延伸到更高 Re（柯罗布鲁克，Δ/d→0）
+    r3b = np.logspace(np.log10(b34), 8.2, 120)
+    ax.plot(r3b, _colebrook(r3b, 0.0), color=INK2, lw=1.2,
+            ls=(0, (1, 1.6)), zorder=3)
+    # Ⅳ→Ⅴ 三条不同相对粗糙度的曲线
+    for rough in (0.005, 0.02, 0.05):
+        rr = np.logspace(np.log10(b23), 8.0, 200)
+        ax.plot(rr, _colebrook(rr, rough), color=INK2, lw=1.4,
+                ls=(0, (5, 2.5)), zorder=3)
+        lam_end = _colebrook(np.array([1e8]), rough)[0]
+        label(ax, 1.15e8, lam_end, r"$\Delta/d=$" + f"{rough:g}",
+              size=7.8, color=INK2, ha="left")
+
+    # 区名：顶部错层排布，避开曲线
+    regions = [
+        (1.4e3, 0.20, "Ⅰ 层流区"),
+        (3.0e3, 0.105, "Ⅱ 过渡区\n（实验点分散）"),
+        (1.6e4, 0.20, "Ⅲ 湍流光滑区"),
+        (2.6e5, 0.105, "Ⅳ 过渡粗糙区"),
+        (1.4e7, 0.20, "Ⅴ 阻力平方区"),
+    ]
+    for x, y, s in regions:
+        ax.text(x, y, s, fontsize=8.4, color=INK2, ha="center", va="center",
+                linespacing=1.4,
+                bbox=dict(boxstyle="round,pad=0.30", facecolor=PAPER,
+                          edgecolor=RULE, lw=0.7), zorder=6)
+
+    # 公式标注（放在曲线附近的空白处，不加框）
+    label(ax, 2.5e3, 0.0205, r"$\lambda=64/Re$", size=8, color=ACCENT,
+          ha="left")
+    label(ax, 5.2e3, 0.0145, r"$\lambda=0.3164/Re^{0.25}$", size=8,
+          color=INK2, ha="left")
+    label(ax, 2.5e6, 0.0195, r"$\lambda$ 只依赖 $\Delta/d$，与 $Re$ 无关",
+          size=8, color=INK2, ha="left")
+
+    ax.set_xticks([1e3, 1e4, 1e5, 1e6, 1e7, 1e8])
+    ax.set_xticklabels([r"$10^{3}$", r"$10^{4}$", r"$10^{5}$",
+                        r"$10^{6}$", r"$10^{7}$", r"$10^{8}$"])
+    ax.set_yticks([0.005, 0.01, 0.02, 0.05, 0.1, 0.2])
+    ax.set_yticklabels(["0.005", "0.01", "0.02", "0.05", "0.1", "0.2"])
+    ax.minorticks_off()
+    ax.grid(True, which="major", color=RULE, lw=0.5, alpha=0.7, zorder=0)
+    ax.set_xlabel(r"$Re$", color=INK2, fontsize=9.5)
+    ax.set_ylabel(r"$\lambda$", color=INK2, fontsize=9.5)
+    ax.tick_params(colors=INK2, labelsize=8.5)
+    for s in ax.spines.values():
+        s.set_color(RULE)
+    caption(ax, "图 6-2　尼古拉兹实验的五个阻力区（曲线按布拉修斯公式与柯罗布鲁克公式绘制，"
+                "为示意而非实测数据；Ⅲ/Ⅳ、Ⅳ/Ⅴ 的分界随 Δ/d 移动，图中取名义值）。", y=-0.115)
+    save(fig, "ch6_nikuradse.png")
+
+
 FIGURES = {
     "ch1": [fig_ch1_viscosity, fig_ch1_lines],
     "ch2": [fig_ch2_pressure, fig_ch2_gate],
     "ch3": [fig_ch3_control_volume, fig_ch3_stress],
     "ch4": [fig_ch4_bernoulli, fig_ch4_momentum],
     "ch5": [fig_ch5_vorticity, fig_ch5_basic, fig_ch5_cylinder],
+    "ch6": [fig_ch6_profiles, fig_ch6_nikuradse],
 }
 
 

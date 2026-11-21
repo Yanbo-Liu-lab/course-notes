@@ -99,8 +99,15 @@ def main():
     with open(template_path, encoding='utf-8') as f:
         template = f.read()
 
-    with open(resolve(cfg_dir, cfg['source_txt']), encoding='utf-8') as f:
-        lines = f.read().splitlines(keepends=True)
+    sources = {}  # 源文件路径 -> 行列表；章节可用 source_txt 字段覆盖全局路径
+
+    def get_lines(path):
+        if path not in sources:
+            with open(path, encoding='utf-8') as f:
+                sources[path] = f.read().splitlines(keepends=True)
+        return sources[path]
+
+    default_src = resolve(cfg_dir, cfg['source_txt'])
 
     outdir = resolve(cfg_dir, cfg['output_dir'])
     os.makedirs(outdir, exist_ok=True)
@@ -109,6 +116,8 @@ def main():
     for ch in cfg['chapters']:
         if wanted and ch['key'] not in wanted:
             continue
+        src = resolve(cfg_dir, ch['source_txt']) if ch.get('source_txt') else default_src
+        lines = get_lines(src)
         prompt = build_prompt(cfg, template, lines, ch)
         out = os.path.join(outdir, f"{ch['key']}.md")
         print(f"[{ch['key']}] {ch['title']}  原文 {len(prompt)} 字符 → {out}", flush=True)

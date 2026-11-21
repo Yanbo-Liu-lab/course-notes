@@ -2,15 +2,15 @@
 title: 弹性力学
 ---
 
-依据吴家龙《弹性力学》（第 3 版）整理的前七章复习笔记。每章按知识自身的逻辑展开，公式、定理、结论都注明适用前提。
+依据吴家龙《弹性力学》（第 3 版）整理的复习笔记，现收录第 1–7 章与第 9 章（第八章复变函数解法课程未涉及，暂不收录）。每章按知识自身的逻辑展开，公式、定理、结论都注明适用前提，章末附例题选解。
 
 <div class="subject-meta">
-  <span>第 1–7 章</span>
-  <span>A4 · 85 页</span>
-  <span>7 章笔记</span>
+  <span>第 1–7、9 章</span>
+  <span>8 章笔记</span>
+  <span>章末例题</span>
 </div>
 
-<p class="download-note">整本下载：<a href="pdf/弹性力学_前七章_知识点总结_自适应版.pdf">PDF</a>（A4 · 85 页），<a href="pdf/弹性力学_前七章_知识点总结_自适应版.docx">Word 版</a></p>
+<p class="download-note">整本下载：<a href="pdf/弹性力学_知识点总结_自适应版.pdf">PDF</a>（A4），<a href="pdf/弹性力学_知识点总结_自适应版.docx">Word 版</a></p>
 
 ## 章节目录
 
@@ -68,6 +68,14 @@ title: 弹性力学
     <span class="chapter-item__body">
       <span class="chapter-item__title">平面问题的极坐标解答</span>
       <span class="chapter-item__desc">极坐标方程、厚壁圆筒、孔边应力集中、弗拉芒解</span>
+    </span>
+    <span class="chapter-item__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="chapter-item" href="ch9/">
+    <span class="chapter-item__num">09</span>
+    <span class="chapter-item__body">
+      <span class="chapter-item__title">柱形杆的扭转和弯曲</span>
+      <span class="chapter-item__desc">扭转函数与应力函数、薄膜比拟、典型截面解、薄壁杆</span>
     </span>
     <span class="chapter-item__arrow" aria-hidden="true">→</span>
   </a>

@@ -536,3 +536,165 @@ $$
 - 本章的"弹性"始终指**线弹性、小变形**（格林公式一节除外）。一旦进入塑性，$\mathrm{d}S_{\mathrm{i}}>0$，可逆性丧失，格林公式的前提即告失效——原文在讨论产熵时已明确点出这一分界。
 
 把上述边界记住，本章的核心其实可以压成一句话：**本构关系是唯一携带材料信息的方程；它的线性形式来自小变形假设，它的常数个数来自材料对称性，它的常数之间的对称性来自能量，而它的具体数值只能由试验给出。**
+
+## 九、例题选解
+
+以下三题覆盖本章最常考的考点：广义胡克定律正问题（应力求应变）与应变能密度、弹性常数之间的换算与测量自洽性校验、刚性约束下的逆问题（侧面压力、体应变与最大切应力）。例题 4-3 改编自教材习题 4-1（原题依赖图 4-6，此处改写为自包含数值表述）；例题 4-1、4-2 为自编题，考点分别取自正文第六、七节与 6.5 节。每题给完整解答，点评指出最容易出错的一步。
+
+**例题 4-1（广义胡克定律正问题：应力求应变与应变能密度）**　某铝合金构件内一点处于弹性范围，应力状态为 $\sigma_x=60\ \mathrm{MPa}$、$\sigma_y=30\ \mathrm{MPa}$、$\tau_{xy}=40\ \mathrm{MPa}$，其余分量 $\sigma_z=\tau_{yz}=\tau_{xz}=0$；材料 $E=70\ \mathrm{GPa}$、$\nu=0.33$。求该点全部应变分量、体应变与应变能密度。（自编题，考点来自正文第六、七节）
+
+**解**　前提：线弹性、各向同性、均匀、小变形、无初始应力、恒温（见第八节边界表），式 (4-18) 适用。注意 $\sigma_z=0$ 只说明 $z$ 向无应力，不说明 $z$ 向无应变——先算下去自然会看到。
+
+把数值代入式 (4-18)（应力以 MPa 计，$E=7.0\times10^{4}\ \mathrm{MPa}$）：
+
+$$
+\varepsilon_x=\frac{1}{E}\left[\sigma_x-\nu(\sigma_y+\sigma_z)\right]
+=\frac{60-0.33\times30}{7.0\times10^{4}}=7.16\times10^{-4},
+$$
+
+$$
+\varepsilon_y=\frac{30-0.33\times60}{7.0\times10^{4}}=1.46\times10^{-4},
+\qquad
+\varepsilon_z=\frac{0-0.33\times(60+30)}{7.0\times10^{4}}=-4.24\times10^{-4},
+$$
+
+$$
+\gamma_{xy}=\frac{2(1+\nu)}{E}\,\tau_{xy}
+=\frac{2\times1.33\times40}{7.0\times10^{4}}=1.52\times10^{-3},
+\qquad
+\gamma_{yz}=\gamma_{xz}=0 .
+$$
+
+体应变先按定义求和：
+
+$$
+\theta=\varepsilon_x+\varepsilon_y+\varepsilon_z
+=\frac{50.1+10.2-29.7}{7.0\times10^{4}}=4.37\times10^{-4},
+$$
+
+再用体应变定律 (4-19) 校核：$\Theta=\sigma_x+\sigma_y+\sigma_z=90\ \mathrm{MPa}$，
+
+$$
+\theta=\frac{1-2\nu}{E}\,\Theta=\frac{0.34\times90}{7.0\times10^{4}}=4.37\times10^{-4},
+$$
+
+两条途径一致，$\theta>0$ 表示体积膨胀。应变能密度用应力表示的式 (4-21)：
+
+$$
+v_{\varepsilon}=\frac{\sigma_x^2+\sigma_y^2+\sigma_z^2-2\nu(\sigma_y\sigma_z+\sigma_x\sigma_z+\sigma_x\sigma_y)+2(1+\nu)\tau_{xy}^2}{2E}
+$$
+
+$$
+=\frac{3600+900-0.66\times1800+2.66\times1600}{2\times7.0\times10^{4}}
+=5.41\times10^{-2}\ \mathrm{MPa}\approx54\ \mathrm{kJ/m^3}
+$$
+
+（$1\ \mathrm{MPa}=10^{6}\ \mathrm{J/m^3}$）。互校：用混合式 (4-8)，
+
+$$
+v_{\varepsilon}=\tfrac12\left(\sigma_x\varepsilon_x+\sigma_y\varepsilon_y+\sigma_z\varepsilon_z+\tau_{xy}\gamma_{xy}\right)
+=\tfrac12\left(0.0429+0.0044+0+0.0608\right)=5.41\times10^{-2}\ \mathrm{MPa},
+$$
+
+与式 (4-21) 一致；用应变表示的式 (4-20)（$\lambda=5.11\times10^{4}$、$G=\mu=2.63\times10^{4}\ \mathrm{MPa}$）重算亦得同值。
+
+**点评**　最易错的一步在 $\varepsilon_z$：方括号里是 $\sigma_x-\nu(\sigma_y+\sigma_z)$，$\sigma_z=0$ 时方括号并不为零，两个面内拉应力通过泊松效应照样使 $z$ 向收缩（正文 6.5 节辨析过"方括号不是 $\sigma_x-\nu\sigma_x$"）。所以这种"一个方向应力全为零"的状态一般并不是平面应变状态，$\varepsilon_z$ 不能想当然取零。其次是能量式里 $\tau_{xy}$ 必须与工程切应变 $\gamma_{xy}$（不是 $\varepsilon_{xy}$）配对，且系数 $\tfrac12$ 不能丢。自检办法：$\theta$ 用定义和式 (4-19) 各算一遍，$v_{\varepsilon}$ 用式 (4-21) 与式 (4-8) 各算一遍，对不上先查单位与 $\gamma/\varepsilon$ 混用。
+
+**例题 4-2（弹性常数的换算与测量自洽性）**　实验室对某钢材测得三组数据：单向拉伸试验 $E=210\ \mathrm{GPa}$；薄壁圆筒扭转（纯剪）试验 $G=81\ \mathrm{GPa}$；拉伸时用横向应变仪测得 $\nu=0.30$。(1) 由 $E$、$G$ 反算 $\nu$，检验三组测量是否自洽；(2) 求 $\lambda$ 与体积模量 $K$（按 $\Theta=3K\theta$ 定义，见 6.1 节）；(3) 该材料受静水压力 $p=100\ \mathrm{MPa}$ 时体应变多大？（自编题，考点来自正文 6.5 节）
+
+**解**　前提：线弹性、各向同性——由第五、六节，独立常数只有 2 个，三组测量中最多两组独立，第三组只能用来校验。
+
+(1) 把式 (4-17) 的 $\mu=G$ 代入式 (4-16) 第二式 $\mu=E/[2(1+\nu)]$，解出
+
+$$
+\nu=\frac{E}{2G}-1=\frac{210}{2\times81}-1=0.296\approx0.30,
+$$
+
+与实测值 0.30 相差约 1.2%，在实验误差之内，三组测量自洽。等价地，由 $E$ 与实测 $\nu=0.30$ 反算 $G=E/[2(1+\nu)]=80.8\ \mathrm{GPa}$，与实测 81 GPa 相差 0.3%。
+
+(2) 把 $\nu=0.296$ 代入式 (4-16) 第一式：
+
+$$
+\lambda=\frac{E\nu}{(1+\nu)(1-2\nu)}
+=\frac{210\times0.296}{1.296\times0.407}=117.8\ \mathrm{GPa}.
+$$
+
+体积模量按 $\Theta=3K\theta$ 定义，由体应变定律 (4-13) 的系数 $3\lambda+2\mu$（即 6.1 节所说"体积模量的 3 倍"）：
+
+$$
+K=\frac{3\lambda+2G}{3}=\frac{E}{3(1-2\nu)}
+=\frac{210}{3\times0.407}=171.8\ \mathrm{GPa}.
+$$
+
+校核（往返换算）：把 $\lambda=117.8$ GPa、$G=81$ GPa 代回式 (4-15)，$E'=\dfrac{G(3\lambda+2G)}{\lambda+G}=210\ \mathrm{GPa}$、$\nu'=\dfrac{\lambda}{2(\lambda+G)}=0.296$，完全复原，换算无误。
+
+(3) 静水压缩时 $\sigma_x=\sigma_y=\sigma_z=-p$，$\Theta=-3p$，由式 (4-19)（等价于 $\theta=\Theta/3K$）：
+
+$$
+\theta=\frac{1-2\nu}{E}\,\Theta=-\frac{p}{K}
+=-\frac{100}{171.8\times10^{3}}=-5.82\times10^{-4},
+$$
+
+即体积缩小约 $0.058\%$。用柔度式 (4-18) 逐个算 $\varepsilon_x=\varepsilon_y=\varepsilon_z=(-p+2\nu p)/E$ 再求和，结果相同。
+
+**点评**　最易错的一步是"既然测了三个量就都拿来定常数"——各向同性体只有 2 个独立常数，$E$、$G$ 一定，$\nu$ 就被锁死，第三组测量是校验项而不是拟合项；把 $\lambda$ 误当 $E$ 或 $K$ 也是高频错误（本题 $\lambda=117.8$、$E=210$、$K=171.8$ GPa，三者分明不同）。顺带一个快速判据：由 $0<\nu<\tfrac12$ 与 $\nu=E/(2G)-1$ 得 $2G<E<3G$，本题 $162<210<243$ GPa 成立，若实测落在区间外必有一组数据有错。自检办法：换算走一个来回（$E,G\to\lambda\to E,\nu$）应完全复原（已做）。
+
+**例题 4-3（刚性约束下的橡皮块：广义胡克定律逆问题）**　橡皮立方块（线弹性各向同性，$E=10\ \mathrm{MPa}$，$\nu=0.45$）恰好放入同尺寸的刚性铁盒，上面用刚性铁盖封闭，铁盖上受竖直均布压力 $q=0.2\ \mathrm{MPa}$。橡皮与铁盒、铁盖之间均无摩擦。求：(1) 铁盒内侧面所受的压力集度；(2) 橡皮块的体应变；(3) 橡皮中的最大切应力。（改编自教材习题 4-1：原题配图 4-6 且只给符号 $q$，此处改为自包含数值表述）
+
+**解**　前提与建模：线弹性、各向同性、均匀、小变形、无初始应力（式 (4-18) 适用）。取 $z$ 轴竖直，$x$、$y$ 沿盒壁。铁盒与铁盖为刚体，橡皮不能侧向胀大，故
+
+$$
+\varepsilon_x=\varepsilon_y=0;
+$$
+
+无摩擦，盒壁与盒盖只施加法向压应力而不施加切应力，故应力分量为 $\sigma_x=\sigma_y=-p_s$（待求的侧面压力集度；$x$、$y$ 方向地位对称，故相等）、$\sigma_z=-q$，其余为零。载荷与约束沿块均匀，取均匀应力应变状态（忽略角部局部效应）。
+
+(1) 把上述应力代入式 (4-18) 第一式并令 $\varepsilon_x=0$：
+
+$$
+0=\frac{1}{E}\left[\sigma_x-\nu(\sigma_y+\sigma_z)\right]
+=\frac{1}{E}\left[-p_s-\nu(-p_s-q)\right]
+=\frac{1}{E}\left[-(1-\nu)p_s+\nu q\right],
+$$
+
+得 $(1-\nu)p_s=\nu q$，即
+
+$$
+p_s=\frac{\nu}{1-\nu}\,q=\frac{0.45}{0.55}\times0.2=0.164\ \mathrm{MPa},
+$$
+
+侧面压力约为 $0.82q$，与 $q$ 同量级——橡皮"近乎不可压缩"的体现。
+
+(2) 因 $\varepsilon_x=\varepsilon_y=0$，体应变就等于 $\varepsilon_z$。由式 (4-18) 第三式：
+
+$$
+\theta=\varepsilon_z=\frac{1}{E}\left[\sigma_z-\nu(\sigma_x+\sigma_y)\right]
+=\frac{-q+2\nu p_s}{E}
+=-\frac{(1+\nu)(1-2\nu)}{(1-\nu)E}\,q
+=-\frac{1.45\times0.1}{0.55\times10}\times0.2=-5.27\times10^{-3},
+$$
+
+（化简时用了 $1-\nu-2\nu^{2}=(1+\nu)(1-2\nu)$），即体积缩小约 $0.53\%$。两条独立校核：其一，体应变定律 (4-19)，$\Theta=-q-2p_s=-0.527\ \mathrm{MPa}$，
+
+$$
+\theta=\frac{1-2\nu}{E}\,\Theta=\frac{0.1\times(-0.527)}{10}=-5.27\times10^{-3};
+$$
+
+其二，改用刚度形式 (4-12)：由式 (4-16) 算出 $\lambda=31.0\ \mathrm{MPa}$、$G=\mu=3.45\ \mathrm{MPa}$，$\varepsilon_x=\varepsilon_y=0$ 时 $-q=\lambda\theta+2\mu\varepsilon_z=(\lambda+2\mu)\theta$，故 $\theta=-q/(\lambda+2\mu)=-0.2/37.9=-5.27\times10^{-3}$。三法一致。
+
+(3) 切应力分量全为零，$x$、$y$、$z$ 方向即主方向（这也印证 5.4 节末"应力主方向与应变主方向一致"），主应力为
+
+$$
+\sigma_1=\sigma_2=-p_s=-0.164\ \mathrm{MPa},\qquad
+\sigma_3=\sigma_z=-0.200\ \mathrm{MPa},
+$$
+
+$$
+\tau_{\max}=\frac{\sigma_1-\sigma_3}{2}
+=\frac{q-p_s}{2}=\frac{q(1-2\nu)}{2(1-\nu)}
+=\frac{0.2\times0.1}{2\times0.55}=1.82\times10^{-2}\ \mathrm{MPa},
+$$
+
+即 $18.2\ \mathrm{kPa}$，作用在与坐标轴成 $45^\circ$ 的斜面上。
+
+**点评**　最易错的一步是把"无摩擦"当成"侧面不受力"——无摩擦只保证盒壁不施加切应力，侧限是靠法向压力 $p_s$ 实现的；若误取 $\sigma_x=\sigma_y=0$，则 $\varepsilon_x=\nu q/E\neq0$，直接违反刚性盒约束，后面全错。其次，$\theta=\varepsilon_z$ 只在 $\varepsilon_x=\varepsilon_y=0$ 时成立，不可当作一般结论。自检办法：令 $\nu=0$，三式退化为 $p_s=0$、$\theta=-q/E$、$\tau_{\max}=q/2$——无泊松效应时侧壁自然不受力，恰是无侧限单轴压缩；令 $\nu\to\tfrac12$，则 $p_s\to q$、$\theta\to0$，正是不可压缩极限。另有一个反直觉结果：侧限把轴向应变压到自由压缩的 $\tfrac{(1+\nu)(1-2\nu)}{1-\nu}\approx0.26$ 倍，但体应变反而是无侧限单轴压缩的 $\tfrac{1+\nu}{1-\nu}\approx2.6$ 倍——侧向膨胀被堵住了。
