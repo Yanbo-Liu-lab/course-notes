@@ -21,8 +21,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 拉取 Gitee 源仓库
+        env:
+          GITEE_USERNAME: ${{ secrets.GITEE_USERNAME }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
         run: |
-          git clone --depth 1 --branch master \
+          git -c credential.helper= \
+            -c 'credential.https://gitee.com.helper=!f() {
+              [ "$1" = get ] || return 0
+              if [ -z "$GITEE_USERNAME" ] || [ -z "$GITEE_TOKEN" ]; then
+                echo "Gitee 需要认证，请配置 GITEE_USERNAME 和 GITEE_TOKEN Secrets" >&2
+                return 1
+              fi
+              printf "username=%s\npassword=%s\n" "$GITEE_USERNAME" "$GITEE_TOKEN"
+            }; f' \
+            clone --depth 1 --branch master \
             https://gitee.com/the-fifth-seaso/course-notes.git src
 
       - uses: actions/setup-python@v5
